@@ -222,7 +222,7 @@ const WorkerProfile = ({ onBack, onSwitchToClient, onViewJobs, userConfig }: Wor
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="max-w-2xl mx-auto">
-        {/* Header with role switch */}
+        {/* Header simplified without role switch */}
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center gap-4">
             <Button variant="ghost" size="icon" onClick={onBack}>
@@ -233,25 +233,15 @@ const WorkerProfile = ({ onBack, onSwitchToClient, onViewJobs, userConfig }: Wor
               <p className="text-gray-600">{text.subtitle}</p>
             </div>
           </div>
-          <div className="flex gap-2">
-            {onViewJobs && (
-              <Button 
-                onClick={onViewJobs}
-                className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700"
-              >
-                <Search className="w-4 h-4" />
-                {text.searchWork}
-              </Button>
-            )}
+          {onViewJobs && (
             <Button 
-              variant="outline" 
-              onClick={onSwitchToClient}
-              className="flex items-center gap-2 border-blue-600 text-blue-600 hover:bg-blue-50"
+              onClick={onViewJobs}
+              className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700"
             >
-              <User className="w-4 h-4" />
-              {text.switchToClient}
+              <Search className="w-4 h-4" />
+              {text.searchWork}
             </Button>
-          </div>
+          )}
         </div>
 
         <div className="space-y-6">
