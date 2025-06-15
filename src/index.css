@@ -3,7 +3,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. */
+/* Paleta Profesional: Azul + Verde + Coral */
 
 @layer base {
   :root {
@@ -16,8 +16,17 @@
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
 
+    /* Azul profesional principal */
     --primary: 214 84% 56%;
     --primary-foreground: 210 40% 98%;
+
+    /* Verde para especialistas */
+    --success: 142 76% 36%;
+    --success-foreground: 142 76% 96%;
+
+    /* Coral para acciones especiales */
+    --accent-coral: 14 91% 60%;
+    --accent-coral-foreground: 14 91% 96%;
 
     --secondary: 214 32% 91%;
     --secondary-foreground: 222.2 84% 4.9%;
@@ -60,6 +69,12 @@
     --primary: 214 84% 56%;
     --primary-foreground: 222.2 84% 4.9%;
 
+    --success: 142 76% 36%;
+    --success-foreground: 142 76% 96%;
+
+    --accent-coral: 14 91% 60%;
+    --accent-coral-foreground: 14 91% 96%;
+
     --secondary: 217.2 32.6% 17.5%;
     --secondary-foreground: 210 40% 98%;
 
@@ -94,5 +109,33 @@
 
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/* Clases personalizadas para la nueva paleta */
+@layer utilities {
+  .bg-success {
+    background-color: hsl(var(--success));
+  }
+  .text-success {
+    color: hsl(var(--success));
+  }
+  .bg-success-foreground {
+    background-color: hsl(var(--success-foreground));
+  }
+  .text-success-foreground {
+    color: hsl(var(--success-foreground));
+  }
+  .bg-coral {
+    background-color: hsl(var(--accent-coral));
+  }
+  .text-coral {
+    color: hsl(var(--accent-coral));
+  }
+  .bg-coral-foreground {
+    background-color: hsl(var(--accent-coral-foreground));
+  }
+  .text-coral-foreground {
+    color: hsl(var(--accent-coral-foreground));
   }
 }

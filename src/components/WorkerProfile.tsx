@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -105,14 +104,14 @@ const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
               <ArrowLeft className="w-5 h-5" />
             </Button>
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">Crear Perfil Profesional</h1>
+              <h1 className="text-3xl font-bold text-green-900">Crear Perfil Profesional</h1>
               <p className="text-gray-600">Comparte tu experiencia - cada detalle cuenta</p>
             </div>
           </div>
           <Button 
             variant="outline" 
             onClick={onSwitchToClient}
-            className="flex items-center gap-2"
+            className="flex items-center gap-2 border-blue-600 text-blue-600 hover:bg-blue-50"
           >
             <Search className="w-4 h-4" />
             Buscar Trabajo
@@ -121,9 +120,9 @@ const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
 
         <div className="space-y-6">
           {/* Información Básica */}
-          <Card>
+          <Card className="border-green-200">
             <CardHeader>
-              <CardTitle>Información Básica</CardTitle>
+              <CardTitle className="text-green-900">Información Básica</CardTitle>
               <CardDescription>
                 Solo lo esencial para empezar - puedes completar más detalles después
               </CardDescription>
@@ -157,7 +156,7 @@ const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
                   id="specialty"
                   value={profileData.specialty}
                   onChange={(e) => handleInputChange('specialty', e.target.value)}
-                  className="mt-2 w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="mt-2 w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
                 >
                   <option value="">¿En qué eres experto?</option>
                   {specialties.map((spec, index) => (
@@ -224,7 +223,7 @@ const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
                       onChange={(e) => setNewSkill(e.target.value)}
                       onKeyPress={(e) => e.key === 'Enter' && addSkill()}
                     />
-                    <Button type="button" onClick={addSkill} size="icon">
+                    <Button type="button" onClick={addSkill} size="icon" className="bg-green-600 hover:bg-green-700">
                       <Plus className="w-4 h-4" />
                     </Button>
                   </div>
@@ -233,7 +232,7 @@ const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
                       {profileData.skills.map((skill, index) => (
                         <span
                           key={index}
-                          className="inline-flex items-center gap-1 bg-blue-100 text-blue-800 text-sm px-2 py-1 rounded"
+                          className="inline-flex items-center gap-1 bg-green-100 text-green-800 text-sm px-2 py-1 rounded"
                         >
                           {skill}
                           <button onClick={() => removeSkill(skill)}>
@@ -260,7 +259,7 @@ const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
                   id="availability"
                   value={profileData.availability}
                   onChange={(e) => handleInputChange('availability', e.target.value)}
-                  className="mt-2 w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="mt-2 w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
                 >
                   <option value="flexible">Horario flexible</option>
                   <option value="morning">Solo mañanas</option>
@@ -286,7 +285,7 @@ const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
                 <MapPin className="w-4 h-4" />
                 <span>Tu ubicación se usa solo para mostrar distancia a clientes</span>
               </div>
-              <Button variant="outline" className="w-full">
+              <Button variant="outline" className="w-full border-green-600 text-green-600 hover:bg-green-50">
                 <MapPin className="w-4 h-4 mr-2" />
                 Permitir Acceso a Ubicación
               </Button>
@@ -295,7 +294,7 @@ const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
 
           <Button 
             onClick={handleSubmit}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-lg py-6"
+            className="w-full bg-green-600 hover:bg-green-700 text-lg py-6"
             disabled={!profileData.name || !profileData.specialty || !profileData.hourlyRate || !profileData.phone}
           >
             Crear Mi Perfil Profesional

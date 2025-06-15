@@ -8,9 +8,10 @@ import { ArrowLeft, Search, Star, MapPin, User } from "lucide-react";
 interface ServiceSearchProps {
   onBack: () => void;
   onSwitchToWorker: () => void;
+  onSearchResults: (query: string) => void;
 }
 
-const ServiceSearch = ({ onBack, onSwitchToWorker }: ServiceSearchProps) => {
+const ServiceSearch = ({ onBack, onSwitchToWorker, onSearchResults }: ServiceSearchProps) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [showResults, setShowResults] = useState(false);
 
@@ -39,7 +40,7 @@ const ServiceSearch = ({ onBack, onSwitchToWorker }: ServiceSearchProps) => {
     },
     {
       id: 3,
-      name: "José Martínez",
+      name: "José Martinez",
       specialty: "Marketing Digital",
       rating: 4.8,
       distance: "1.5 km", 
@@ -52,7 +53,7 @@ const ServiceSearch = ({ onBack, onSwitchToWorker }: ServiceSearchProps) => {
 
   const handleSearch = () => {
     if (searchQuery.trim()) {
-      setShowResults(true);
+      onSearchResults(searchQuery);
     }
   };
 
@@ -79,10 +80,10 @@ const ServiceSearch = ({ onBack, onSwitchToWorker }: ServiceSearchProps) => {
           <Button 
             variant="outline" 
             onClick={onSwitchToWorker}
-            className="flex items-center gap-2"
+            className="flex items-center gap-2 border-green-600 text-green-600 hover:bg-green-50"
           >
             <User className="w-4 h-4" />
-            Soy Trabajador
+            Soy Especialista
           </Button>
         </div>
 
@@ -131,8 +132,7 @@ const ServiceSearch = ({ onBack, onSwitchToWorker }: ServiceSearchProps) => {
                     variant="outline"
                     className="justify-start h-auto p-3"
                     onClick={() => {
-                      setSearchQuery(category.toLowerCase());
-                      setShowResults(true);
+                      onSearchResults(category.toLowerCase());
                     }}
                   >
                     {category}
@@ -142,62 +142,8 @@ const ServiceSearch = ({ onBack, onSwitchToWorker }: ServiceSearchProps) => {
             </div>
           </div>
         ) : (
-          /* Search Results */
           <div>
-            <div className="flex items-center justify-between mb-6">
-              <div>
-                <h2 className="text-2xl font-bold text-gray-900">Especialistas Disponibles</h2>
-                <p className="text-gray-600">
-                  {mockWorkers.length} especialistas encontrados cerca de ti
-                </p>
-              </div>
-              <Button variant="outline" onClick={() => setShowResults(false)}>
-                Nueva búsqueda
-              </Button>
-            </div>
-
-            <div className="space-y-4">
-              {mockWorkers.map((worker) => (
-                <Card key={worker.id} className="hover:shadow-lg transition-shadow">
-                  <CardContent className="p-6">
-                    <div className="flex items-start gap-4">
-                      <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-semibold text-lg">
-                        {worker.avatar}
-                      </div>
-                      
-                      <div className="flex-1">
-                        <div className="flex items-start justify-between">
-                          <div>
-                            <h3 className="text-xl font-semibold text-gray-900">{worker.name}</h3>
-                            <p className="text-blue-600 font-medium">{worker.specialty}</p>
-                            <p className="text-gray-600 text-sm mt-1">{worker.description}</p>
-                            
-                            <div className="flex items-center gap-4 mt-3 text-sm text-gray-600">
-                              <div className="flex items-center gap-1">
-                                <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                                <span className="font-medium">{worker.rating}</span>
-                                <span>({worker.reviews})</span>
-                              </div>
-                              <div className="flex items-center gap-1">
-                                <MapPin className="w-4 h-4" />
-                                <span>{worker.distance}</span>
-                              </div>
-                            </div>
-                          </div>
-                          
-                          <div className="text-right">
-                            <div className="text-lg font-semibold text-gray-900">{worker.price}</div>
-                            <Button className="mt-2 bg-green-600 hover:bg-green-700">
-                              Contactar
-                            </Button>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
+            <p>Redirigiendo a resultados...</p>
           </div>
         )}
       </div>
