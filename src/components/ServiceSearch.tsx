@@ -5,6 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { ArrowLeft, Search, Star, MapPin, User, Locate } from "lucide-react";
 import { useGeolocation } from "@/hooks/useGeolocation";
+import MapComponent from './MapComponent';
 
 interface ServiceSearchProps {
   onBack: () => void;
@@ -14,11 +15,19 @@ interface ServiceSearchProps {
 
 const ServiceSearch = ({ onBack, onSwitchToWorker, onSearchResults }: ServiceSearchProps) => {
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedLocation, setSelectedLocation] = useState<{ address: string; latitude: number; longitude: number } | null>(null);
   const { latitude, longitude, error, loading, getCurrentLocation, hasLocation } = useGeolocation();
 
   const handleSearch = () => {
     if (searchQuery.trim()) {
-      onSearchResults(searchQuery);
+      // Simular búsqueda con ubicación
+      const locationInfo = selectedLocation || (hasLocation ? { latitude, longitude } : null);
+      console.log('Buscando:', searchQuery, 'en ubicación:', locationInfo);
+      
+      // Simular que encontramos resultados
+      setTimeout(() => {
+        onSearchResults(searchQuery);
+      }, 500);
     }
   };
 
@@ -26,6 +35,10 @@ const ServiceSearch = ({ onBack, onSwitchToWorker, onSearchResults }: ServiceSea
     if (e.key === 'Enter') {
       handleSearch();
     }
+  };
+
+  const handleLocationSelect = (location: { address: string; latitude: number; longitude: number }) => {
+    setSelectedLocation(location);
   };
 
   return (
@@ -53,17 +66,17 @@ const ServiceSearch = ({ onBack, onSwitchToWorker, onSearchResults }: ServiceSea
         </div>
 
         <div className="space-y-6">
-          {/* Location Card - Ahora visible para clientes también */}
+          {/* Ubicación con GPS */}
           <Card className="border-blue-200">
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <MapPin className="w-5 h-5 text-blue-600" />
                   <div>
-                    <p className="font-medium text-gray-900">Mi ubicación actual</p>
+                    <p className="font-medium text-gray-900">Mi ubicación actual (GPS)</p>
                     <p className="text-sm text-gray-600">
                       {hasLocation 
-                        ? "Ubicación detectada - buscando especialistas cercanos" 
+                        ? "Ubicación GPS detectada - buscando especialistas cercanos" 
                         : "Permite ubicación para encontrar especialistas cerca"
                       }
                     </p>
@@ -89,10 +102,28 @@ const ServiceSearch = ({ onBack, onSwitchToWorker, onSearchResults }: ServiceSea
               {hasLocation && (
                 <div className="mt-3 text-sm">
                   <p className="text-green-600 flex items-center gap-2">
-                    <span>✅</span> Ubicación obtenida correctamente
+                    <span>✅</span> Ubicación GPS obtenida correctamente
                   </p>
                   <p className="text-xs text-green-600 mt-1">
                     Coordenadas: {latitude?.toFixed(6)}, {longitude?.toFixed(6)}
+                  </p>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+          {/* Mapa para buscar ubicación */}
+          <Card>
+            <CardContent className="p-6">
+              <h3 className="font-semibold mb-4">O busca tu ubicación en el mapa</h3>
+              <MapComponent onLocationSelect={handleLocationSelect} />
+              {selectedLocation && (
+                <div className="mt-3 text-sm">
+                  <p className="text-green-600 flex items-center gap-2">
+                    <span>✅</span> Ubicación seleccionada en el mapa
+                  </p>
+                  <p className="text-xs text-gray-600">
+                    {selectedLocation.address}
                   </p>
                 </div>
               )}
@@ -124,9 +155,9 @@ const ServiceSearch = ({ onBack, onSwitchToWorker, onSearchResults }: ServiceSea
                 <div className="flex items-center gap-2 text-sm text-gray-600">
                   <MapPin className="w-4 h-4" />
                   <span>
-                    {hasLocation 
-                      ? "Te mostraremos especialistas cerca de tu ubicación actual"
-                      : "Activa la ubicación para ver especialistas cercanos"
+                    {hasLocation || selectedLocation
+                      ? "Te mostraremos especialistas cerca de tu ubicación"
+                      : "Activa la ubicación o selecciona en el mapa para ver especialistas cercanos"
                     }
                   </span>
                 </div>
@@ -147,7 +178,8 @@ const ServiceSearch = ({ onBack, onSwitchToWorker, onSearchResults }: ServiceSea
                   variant="outline"
                   className="justify-start h-auto p-3"
                   onClick={() => {
-                    onSearchResults(category.toLowerCase());
+                    setSearchQuery(category.toLowerCase());
+                    setTimeout(() => onSearchResults(category.toLowerCase()), 500);
                   }}
                 >
                   {category}

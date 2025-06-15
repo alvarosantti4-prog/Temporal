@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { ArrowLeft, MapPin, Search, DollarSign, AlertTriangle, Mail, Bell, Info, Locate } from "lucide-react";
 import { useGeolocation } from "@/hooks/useGeolocation";
+import MapComponent from './MapComponent';
 
 interface ClientRequestProps {
   onBack: () => void;
@@ -22,7 +23,8 @@ const ClientRequest = ({ onBack, userConfig }: ClientRequestProps) => {
     contactInfo: userConfig?.phone || '',
     email: userConfig?.email || '',
     paymentMethod: 'cash',
-    notifyUrgent: false
+    notifyUrgent: false,
+    mapLocation: null as { address: string; latitude: number; longitude: number } | null
   });
 
   const { latitude, longitude, error, loading, getCurrentLocation, hasLocation } = useGeolocation();
@@ -80,18 +82,24 @@ const ClientRequest = ({ onBack, userConfig }: ClientRequestProps) => {
     return symbols[userConfig?.currency] || '$';
   };
 
-  const handleInputChange = (field: string, value: string | boolean) => {
+  const handleInputChange = (field: string, value: string | boolean | any) => {
     setRequestData(prev => ({
       ...prev,
       [field]: value
     }));
   };
 
+  const handleLocationSelect = (location: { address: string; latitude: number; longitude: number }) => {
+    setRequestData(prev => ({
+      ...prev,
+      mapLocation: location,
+      location: location.address
+    }));
+  };
+
   const triggerNotification = () => {
     if (requestData.urgency === "Urgente (necesito ayuda ahora)") {
-      // Doble notificación para urgencias
       console.log('🔔🔔 NOTIFICACIÓN URGENTE ENVIADA A ESPECIALISTAS');
-      // Simular doble sonido
       if ('Notification' in window) {
         new Notification('¡Trabajo Urgente Disponible!', {
           body: `${requestData.serviceType} - Atención inmediata requerida`,
@@ -105,7 +113,6 @@ const ClientRequest = ({ onBack, userConfig }: ClientRequestProps) => {
         }, 1000);
       }
     } else {
-      // Notificación simple
       console.log('🔔 Notificación enviada a especialistas');
       if ('Notification' in window) {
         new Notification('Nuevo Trabajo Disponible', {
@@ -117,10 +124,32 @@ const ClientRequest = ({ onBack, userConfig }: ClientRequestProps) => {
   };
 
   const handleSubmit = () => {
-    console.log('Solicitud de cliente creada:', requestData);
+    // Validar que tenemos ubicación (GPS o mapa)
+    const hasValidLocation = hasLocation || requestData.mapLocation || requestData.location;
+    
+    if (!hasValidLocation) {
+      alert('Por favor, proporciona una ubicación: usa el GPS, busca en el mapa o escribe una dirección.');
+      return;
+    }
+
+    const finalLocation = requestData.mapLocation || {
+      address: requestData.location,
+      latitude: latitude,
+      longitude: longitude
+    };
+
+    console.log('Solicitud de cliente creada:', {
+      ...requestData,
+      finalLocation
+    });
+    
     triggerNotification();
     
-    // Solicitar permisos de notificación si no están concedidos
+    // Simular que encontramos profesionales
+    setTimeout(() => {
+      alert(`¡Encontramos ${Math.floor(Math.random() * 5) + 1} profesionales disponibles para ${requestData.serviceType}! Te redirigiremos a los resultados.`);
+    }, 1500);
+    
     if ('Notification' in window && Notification.permission === 'default') {
       Notification.requestPermission();
     }
@@ -189,46 +218,38 @@ const ClientRequest = ({ onBack, userConfig }: ClientRequestProps) => {
             </CardContent>
           </Card>
 
-          {/* Ubicación - Nueva sección */}
+          {/* Ubicación Mejorada con Mapa */}
           <Card>
             <CardHeader>
               <CardTitle>¿Dónde necesitas el servicio?</CardTitle>
               <CardDescription>
-                Usaremos tu ubicación para encontrar especialistas cercanos
+                Usa el GPS, busca en el mapa o escribe una dirección
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              {/* Ubicación Actual */}
+              {/* GPS */}
               <div className="p-4 border rounded-lg bg-blue-50 border-blue-200">
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-3">
                     <MapPin className="w-5 h-5 text-blue-600" />
                     <div>
-                      <p className="font-medium text-gray-900">Mi ubicación actual</p>
+                      <p className="font-medium text-gray-900">Mi ubicación actual (GPS)</p>
                       <p className="text-sm text-gray-600">
                         {hasLocation 
-                          ? "Ubicación detectada - buscando especialistas cercanos" 
-                          : "Permite ubicación para encontrar especialistas cerca"
+                          ? "Ubicación GPS detectada" 
+                          : "Permite ubicación para usar GPS"
                         }
                       </p>
                     </div>
                   </div>
                   <Button
                     variant="outline"
-                    onClick={() => {
-                      getCurrentLocation();
-                      if (hasLocation) {
-                        setRequestData(prev => ({
-                          ...prev,
-                          location: `Lat: ${latitude?.toFixed(6)}, Lng: ${longitude?.toFixed(6)}`
-                        }));
-                      }
-                    }}
+                    onClick={getCurrentLocation}
                     disabled={loading}
                     className="flex items-center gap-2 border-blue-600 text-blue-600 hover:bg-blue-50"
                   >
                     <Locate className="w-4 h-4" />
-                    {loading ? "Ubicando..." : hasLocation ? "Actualizar" : "Usar mi ubicación"}
+                    {loading ? "Ubicando..." : hasLocation ? "Actualizar GPS" : "Usar GPS"}
                   </Button>
                 </div>
                 {error && (
@@ -241,18 +262,33 @@ const ClientRequest = ({ onBack, userConfig }: ClientRequestProps) => {
                 {hasLocation && (
                   <div className="text-sm">
                     <p className="text-green-600 flex items-center gap-2">
-                      <span>✅</span> Ubicación obtenida correctamente
-                    </p>
-                    <p className="text-xs text-green-600 mt-1">
-                      Los especialistas cercanos recibirán tu solicitud
+                      <span>✅</span> Ubicación GPS obtenida
                     </p>
                   </div>
                 )}
               </div>
 
-              {/* Dirección alternativa */}
+              {/* Mapa */}
               <div>
-                <Label htmlFor="location">O especifica una dirección</Label>
+                <Label>O busca tu ubicación en el mapa</Label>
+                <div className="mt-2">
+                  <MapComponent onLocationSelect={handleLocationSelect} />
+                  {requestData.mapLocation && (
+                    <div className="mt-2 text-sm">
+                      <p className="text-green-600 flex items-center gap-2">
+                        <span>✅</span> Ubicación seleccionada en el mapa
+                      </p>
+                      <p className="text-xs text-gray-600">
+                        {requestData.mapLocation.address}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Dirección manual */}
+              <div>
+                <Label htmlFor="location">O escribe una dirección manualmente</Label>
                 <Input
                   id="location"
                   placeholder="Ej: Calle 123, Sector Centro, cerca del parque principal"
@@ -260,9 +296,6 @@ const ClientRequest = ({ onBack, userConfig }: ClientRequestProps) => {
                   onChange={(e) => handleInputChange('location', e.target.value)}
                   className="mt-2"
                 />
-                <p className="text-sm text-gray-600 mt-1">
-                  Solo si necesitas el servicio en una ubicación diferente a donde estás
-                </p>
               </div>
             </CardContent>
           </Card>
@@ -349,7 +382,12 @@ const ClientRequest = ({ onBack, userConfig }: ClientRequestProps) => {
 
               <div className="flex items-center gap-2 text-sm text-gray-600">
                 <MapPin className="w-4 h-4" />
-                <span>Buscaremos profesionales cerca de tu ubicación</span>
+                <span>
+                  {hasLocation || requestData.mapLocation || requestData.location
+                    ? "Buscaremos profesionales cerca de tu ubicación"
+                    : "Proporciona una ubicación para encontrar profesionales cercanos"
+                  }
+                </span>
               </div>
             </CardContent>
           </Card>
@@ -384,6 +422,11 @@ const ClientRequest = ({ onBack, userConfig }: ClientRequestProps) => {
                   <option value="cash">Efectivo (pago directo al trabajador)</option>
                   <option value="transfer">Transferencia bancaria al trabajador</option>
                   <option value="card">Tarjeta de crédito/débito (a través de la app)</option>
+                  <option value="yape">Yape (monedero virtual)</option>
+                  <option value="plin">Plin (monedero virtual)</option>
+                  <option value="tunki">Tunki (monedero virtual)</option>
+                  <option value="lukita">Lukita (monedero virtual)</option>
+                  <option value="paypal">PayPal</option>
                   <option value="temporal-escrow">Pago seguro con garantía Temporal</option>
                 </select>
                 {requestData.paymentMethod === 'temporal-escrow' && (
@@ -391,6 +434,14 @@ const ClientRequest = ({ onBack, userConfig }: ClientRequestProps) => {
                     <div className="flex items-center gap-2 text-green-700">
                       <DollarSign className="w-4 h-4" />
                       <span className="text-sm">Pago seguro: El dinero se retiene hasta completar el trabajo. Garantía de satisfacción 100%.</span>
+                    </div>
+                  </div>
+                )}
+                {['yape', 'plin', 'tunki', 'lukita'].includes(requestData.paymentMethod) && (
+                  <div className="mt-2 p-3 bg-purple-50 rounded-md">
+                    <div className="flex items-center gap-2 text-purple-700">
+                      <DollarSign className="w-4 h-4" />
+                      <span className="text-sm">Pago por monedero virtual: Rápido y seguro. El trabajador recibirá un código QR para el cobro.</span>
                     </div>
                   </div>
                 )}
@@ -412,7 +463,7 @@ const ClientRequest = ({ onBack, userConfig }: ClientRequestProps) => {
           </Button>
 
           <p className="text-center text-sm text-gray-600">
-            * Solo el tipo de servicio y la descripción son obligatorios. El resto de campos son opcionales pero ayudan a encontrar el mejor profesional.
+            * Solo el tipo de servicio y la descripción son obligatorios. Para una mejor búsqueda, proporciona también tu ubicación.
           </p>
         </div>
       </div>

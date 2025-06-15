@@ -1,9 +1,8 @@
-
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { DollarSign, Shield, Clock, CreditCard, Banknote, Smartphone, RefreshCw } from "lucide-react";
+import { DollarSign, Shield, Clock, CreditCard, Banknote, Smartphone, RefreshCw, QrCode } from "lucide-react";
 import PaymentModal from './PaymentModal';
 
 interface PaymentGuaranteeSystemProps {
@@ -34,6 +33,13 @@ const PaymentGuaranteeSystem = ({ userType, userConfig }: PaymentGuaranteeSystem
       icon: Smartphone,
       description: 'PayPal, Apple Pay, Google Pay',
       fee: '3.5%',
+      available: true
+    },
+    {
+      name: 'Monederos Virtuales Peruanos',
+      icon: QrCode,
+      description: 'Yape, Plin, Tunki, Lukita',
+      fee: '1.5%',
       available: true
     },
     {
@@ -125,6 +131,11 @@ const PaymentGuaranteeSystem = ({ userType, userConfig }: PaymentGuaranteeSystem
                               {method.available ? 'Disponible' : 'Próximamente'}
                             </Badge>
                           </div>
+                          {method.name === 'Monederos Virtuales Peruanos' && method.available && (
+                            <div className="mt-2 text-xs text-purple-600 bg-purple-50 p-2 rounded">
+                              ⚡ Pago instantáneo con código QR
+                            </div>
+                          )}
                         </div>
                       </div>
                     </CardContent>
@@ -211,6 +222,25 @@ const PaymentGuaranteeSystem = ({ userType, userConfig }: PaymentGuaranteeSystem
                   <p><strong>Pago liberado</strong><br />Dinero transferido al especialista</p>
                 </div>
               </div>
+            </CardContent>
+          </Card>
+
+          {/* Monederos Virtuales Específicos */}
+          <Card className="bg-purple-50 border-purple-200">
+            <CardContent className="p-4">
+              <h4 className="font-semibold mb-3 text-purple-800">Monederos Virtuales Disponibles</h4>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                {['Yape', 'Plin', 'Tunki', 'Lukita'].map((wallet, index) => (
+                  <div key={index} className="text-center p-3 bg-white rounded-lg border border-purple-200">
+                    <QrCode className="w-6 h-6 mx-auto mb-2 text-purple-600" />
+                    <p className="font-medium text-sm">{wallet}</p>
+                    <p className="text-xs text-gray-600">Pago QR</p>
+                  </div>
+                ))}
+              </div>
+              <p className="text-sm text-purple-700 mt-3 text-center">
+                💡 Los clientes escanean el código QR para pagar directamente al especialista
+              </p>
             </CardContent>
           </Card>
         </CardContent>
