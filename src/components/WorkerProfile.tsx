@@ -6,6 +6,9 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { ArrowLeft, Star, MapPin, Search, Plus, X, Locate } from "lucide-react";
 import { useGeolocation } from "@/hooks/useGeolocation";
+import ProfilePhotoUpload from "@/components/ProfilePhotoUpload";
+import WorkPortfolio from "@/components/WorkPortfolio";
+import PremiumServices from "@/components/PremiumServices";
 
 interface WorkerProfileProps {
   onBack: () => void;
@@ -28,7 +31,9 @@ const WorkerProfile = ({ onBack, onSwitchToClient, userConfig }: WorkerProfilePr
     hourlyRate: '',
     phone: userConfig?.phone || '',
     skills: [] as string[],
-    availability: 'flexible'
+    availability: 'flexible',
+    profilePhoto: null as string | null,
+    workSamples: [] as any[]
   });
 
   const [newSkill, setNewSkill] = useState('');
@@ -200,6 +205,24 @@ const WorkerProfile = ({ onBack, onSwitchToClient, userConfig }: WorkerProfilePr
         </div>
 
         <div className="space-y-6">
+          {/* Foto de Perfil */}
+          <Card className="border-blue-200">
+            <CardHeader>
+              <CardTitle>Foto de Perfil</CardTitle>
+              <CardDescription>
+                Una foto profesional genera más confianza con los clientes
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ProfilePhotoUpload
+                currentPhoto={profileData.profilePhoto}
+                onPhotoChange={(photo) => setProfileData(prev => ({ ...prev, profilePhoto: photo }))}
+                userName={profileData.name}
+                userType="worker"
+              />
+            </CardContent>
+          </Card>
+
           {/* Información Básica */}
           <Card className="border-green-200">
             <CardHeader>
@@ -262,7 +285,7 @@ const WorkerProfile = ({ onBack, onSwitchToClient, userConfig }: WorkerProfilePr
             </CardContent>
           </Card>
 
-          {/* Estrategia de Monetización - Solo para trabajadores */}
+          {/* Estrategia de Monetización */}
           <Card className="border-amber-200 bg-amber-50">
             <CardHeader>
               <CardTitle className="text-amber-900 flex items-center gap-2">
@@ -277,6 +300,15 @@ const WorkerProfile = ({ onBack, onSwitchToClient, userConfig }: WorkerProfilePr
               </CardDescription>
             </CardHeader>
           </Card>
+
+          {/* Portfolio de Trabajos */}
+          <WorkPortfolio
+            samples={profileData.workSamples}
+            onSamplesChange={(samples) => setProfileData(prev => ({ ...prev, workSamples: samples }))}
+          />
+
+          {/* Servicios Premium */}
+          <PremiumServices userConfig={userConfig} />
 
           {/* Experiencia (Opcional) */}
           <Card>
@@ -309,7 +341,6 @@ const WorkerProfile = ({ onBack, onSwitchToClient, userConfig }: WorkerProfilePr
                 />
               </div>
 
-              {/* Habilidades adicionales */}
               <div>
                 <Label>{text.additionalSkills}</Label>
                 <div className="mt-2 space-y-2">
