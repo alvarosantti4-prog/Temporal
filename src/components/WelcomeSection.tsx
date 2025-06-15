@@ -33,7 +33,7 @@ const WelcomeSection = ({ onNavigate }: WelcomeSectionProps) => {
             </div>
             <CardTitle className="text-2xl text-blue-900">Necesito un Servicio</CardTitle>
             <CardDescription className="text-lg">
-              ¿Tienes un problema en casa? Encuentra el especialista perfecto cerca de ti
+              ¿Tienes un problema? Encuentra el especialista perfecto cerca de ti
             </CardDescription>
           </CardHeader>
           <CardContent>
