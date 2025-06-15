@@ -1,5 +1,6 @@
 
 import { useState, useEffect } from 'react';
+import { Geolocation } from '@capacitor/geolocation';
 
 interface GeolocationState {
   latitude: number | null;
@@ -16,53 +17,77 @@ export const useGeolocation = () => {
     loading: false
   });
 
-  const getCurrentLocation = () => {
-    if (!navigator.geolocation) {
-      setLocation(prev => ({
-        ...prev,
-        error: 'Geolocalización no soportada en este navegador',
-        loading: false
-      }));
-      return;
-    }
-
+  const getCurrentLocation = async () => {
     setLocation(prev => ({ ...prev, loading: true, error: null }));
 
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        setLocation({
-          latitude: position.coords.latitude,
-          longitude: position.coords.longitude,
-          error: null,
-          loading: false
-        });
-      },
-      (error) => {
-        let errorMessage = 'Error obteniendo ubicación';
-        switch (error.code) {
-          case error.PERMISSION_DENIED:
-            errorMessage = 'Permiso de ubicación denegado';
-            break;
-          case error.POSITION_UNAVAILABLE:
-            errorMessage = 'Ubicación no disponible';
-            break;
-          case error.TIMEOUT:
-            errorMessage = 'Tiempo de espera agotado';
-            break;
+    try {
+      // Primero verificar y solicitar permisos
+      const permissions = await Geolocation.checkPermissions();
+      
+      if (permissions.location !== 'granted') {
+        const requestResult = await Geolocation.requestPermissions();
+        
+        if (requestResult.location !== 'granted') {
+          setLocation(prev => ({
+            ...prev,
+            error: 'Permisos de ubicación denegados. Por favor, habilita los permisos en la configuración de la app.',
+            loading: false
+          }));
+          return;
         }
-        setLocation(prev => ({
-          ...prev,
-          error: errorMessage,
-          loading: false
-        }));
-      },
-      {
-        enableHighAccuracy: true,
-        timeout: 5000,
-        maximumAge: 300000 // 5 minutos
       }
-    );
+
+      // Obtener posición actual
+      const position = await Geolocation.getCurrentPosition({
+        enableHighAccuracy: true,
+        timeout: 10000,
+        maximumAge: 300000 // 5 minutos
+      });
+
+      setLocation({
+        latitude: position.coords.latitude,
+        longitude: position.coords.longitude,
+        error: null,
+        loading: false
+      });
+
+    } catch (error: any) {
+      console.error('Error obteniendo ubicación:', error);
+      
+      let errorMessage = 'Error obteniendo ubicación';
+      
+      if (error.message?.includes('User denied')) {
+        errorMessage = 'Permisos de ubicación denegados';
+      } else if (error.message?.includes('Timeout')) {
+        errorMessage = 'Tiempo de espera agotado. Intenta de nuevo.';
+      } else if (error.message?.includes('Position unavailable')) {
+        errorMessage = 'Ubicación no disponible. Verifica que el GPS esté activado.';
+      }
+
+      setLocation(prev => ({
+        ...prev,
+        error: errorMessage,
+        loading: false
+      }));
+    }
   };
+
+  // Solicitar permisos automáticamente al montar el componente
+  useEffect(() => {
+    const checkInitialPermissions = async () => {
+      try {
+        const permissions = await Geolocation.checkPermissions();
+        if (permissions.location === 'granted') {
+          // Si ya tenemos permisos, obtener ubicación automáticamente
+          getCurrentLocation();
+        }
+      } catch (error) {
+        console.log('No se pudieron verificar permisos iniciales:', error);
+      }
+    };
+
+    checkInitialPermissions();
+  }, []);
 
   return {
     ...location,
