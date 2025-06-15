@@ -138,20 +138,6 @@ const ClientRequest = ({ onBack, userConfig }: ClientRequestProps) => {
         </div>
 
         <div className="space-y-6">
-          {/* Especial de Lanzamiento */}
-          <Card className="border-green-200 bg-gradient-to-r from-green-50 to-emerald-50">
-            <CardContent className="pt-6">
-              <div className="flex items-center gap-3 text-green-800">
-                <div className="text-2xl">🎉</div>
-                <div>
-                  <h3 className="font-bold text-lg">¡Especial de Lanzamiento!</h3>
-                  <p className="text-sm">Primeros 1000 trabajos completamente GRATIS para toda la comunidad</p>
-                  <p className="text-xs text-green-700 mt-1">Los clientes nunca pagan comisión • Solo pagas directamente al trabajador</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
           {/* Tipo de Servicio */}
           <Card>
             <CardHeader>
