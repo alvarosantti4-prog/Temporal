@@ -1,10 +1,11 @@
+
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowLeft, Star, MapPin, Search } from "lucide-react";
+import { ArrowLeft, Star, MapPin, Search, Plus, X } from "lucide-react";
 
 interface WorkerProfileProps {
   onBack: () => void;
@@ -18,22 +19,75 @@ const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
     experience: '',
     description: '',
     hourlyRate: '',
-    phone: ''
+    phone: '',
+    skills: [] as string[],
+    availability: 'flexible'
   });
 
+  const [newSkill, setNewSkill] = useState('');
+
   const specialties = [
-    "Plomería", "Electricidad", "Carpintería", "Drywall", 
-    "Pintura", "Soldadura", "Jardinería", "Limpieza",
-    "Albañilería", "Mecánica", "Refrigeración", "Marketing",
-    "Diseño Gráfico", "Recursos Humanos", "Contabilidad", 
-    "Paseador de perros", "Niñera", "Cuidado de adultos mayores",
-    "Tutorías", "Clases particulares", "Mudanzas", "Otro"
+    // Trabajos Manuales y Técnicos
+    "Plomería", "Electricidad", "Carpintería", "Soldadura", "Mecánica Automotriz",
+    "Refrigeración", "Aire Acondicionado", "Pintura", "Drywall", "Albañilería", 
+    "Techado", "Jardinería", "Paisajismo", "Poda de Árboles", "Limpieza", 
+    "Organización de Espacios", "Mudanzas", "Montaje de Muebles",
+    
+    // Servicios Profesionales
+    "Medicina General", "Especialista Médico", "Enfermería", "Ingeniería Civil",
+    "Ingeniería de Sistemas", "Ingeniería Industrial", "Ingeniería Mecánica",
+    "Abogacía", "Consultoría Legal", "Contabilidad", "Declaración de Impuestos",
+    "Arquitectura", "Diseño de Planos",
+    
+    // Tecnología y Diseño
+    "Desarrollo Web", "Desarrollo Móvil", "Programación", "Diseño Gráfico",
+    "UX/UI Design", "Marketing Digital", "Reparación de Computadoras",
+    "Instalación de Software", "Fotografía", "Videografía", "Edición de Video",
+    "SEO", "Redes Sociales",
+    
+    // Educación y Cuidado
+    "Tutorías", "Clases Particulares", "Enseñanza de Idiomas", "Niñera",
+    "Cuidado de Adultos Mayores", "Paseador de Perros", "Cuidado de Mascotas",
+    "Entrenador Personal", "Instructor de Yoga", "Cuidado de Plantas",
+    
+    // Servicios Personales
+    "Chef Privado", "Catering", "Repostería", "Peluquería", "Barbería",
+    "Manicure", "Masajes Terapéuticos", "Fisioterapia", "Organización de Eventos",
+    "Decoración", "Conductor Privado", "Delivery",
+    
+    // Servicios Empresariales
+    "Recursos Humanos", "Reclutamiento", "Consultoría Empresarial", "Coaching",
+    "Traducción", "Interpretación", "Auditoría", "Análisis Financiero",
+    "Capacitación Corporativa",
+    
+    // Servicios de Emergencia
+    "Emergencias Médicas", "Cerrajería 24/7", "Electricista de Emergencia",
+    "Veterinario de Urgencia", "Técnico de Sistemas",
+    
+    "Otro"
   ];
 
   const handleInputChange = (field: string, value: string) => {
     setProfileData(prev => ({
       ...prev,
       [field]: value
+    }));
+  };
+
+  const addSkill = () => {
+    if (newSkill.trim() && !profileData.skills.includes(newSkill.trim())) {
+      setProfileData(prev => ({
+        ...prev,
+        skills: [...prev.skills, newSkill.trim()]
+      }));
+      setNewSkill('');
+    }
+  };
+
+  const removeSkill = (skillToRemove: string) => {
+    setProfileData(prev => ({
+      ...prev,
+      skills: prev.skills.filter(skill => skill !== skillToRemove)
     }));
   };
 
@@ -51,8 +105,8 @@ const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
               <ArrowLeft className="w-5 h-5" />
             </Button>
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">Crear Perfil de Especialista</h1>
-              <p className="text-gray-600">Comparte tu experiencia y encuentra trabajos</p>
+              <h1 className="text-3xl font-bold text-gray-900">Crear Perfil Profesional</h1>
+              <p className="text-gray-600">Comparte tu experiencia - cada detalle cuenta</p>
             </div>
           </div>
           <Button 
@@ -66,11 +120,12 @@ const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
         </div>
 
         <div className="space-y-6">
+          {/* Información Básica */}
           <Card>
             <CardHeader>
-              <CardTitle>Información Personal</CardTitle>
+              <CardTitle>Información Básica</CardTitle>
               <CardDescription>
-                Esta información será visible para los clientes
+                Solo lo esencial para empezar - puedes completar más detalles después
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -95,64 +150,22 @@ const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
                   className="mt-2"
                 />
               </div>
-            </CardContent>
-          </Card>
 
-          <Card>
-            <CardHeader>
-              <CardTitle>Tu Especialidad</CardTitle>
-              <CardDescription>
-                Describe tu experiencia - no necesitas certificados, tu trabajo habla por ti
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
               <div>
-                <Label htmlFor="specialty">Especialidad principal *</Label>
+                <Label htmlFor="specialty">Tu especialidad principal *</Label>
                 <select
                   id="specialty"
                   value={profileData.specialty}
                   onChange={(e) => handleInputChange('specialty', e.target.value)}
-                  className="mt-2 w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
+                  className="mt-2 w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
-                  <option value="">Selecciona una especialidad</option>
+                  <option value="">¿En qué eres experto?</option>
                   {specialties.map((spec, index) => (
                     <option key={index} value={spec}>{spec}</option>
                   ))}
                 </select>
               </div>
 
-              <div>
-                <Label htmlFor="experience">Años de experiencia *</Label>
-                <Input
-                  id="experience"
-                  placeholder="Ej: 5 años"
-                  value={profileData.experience}
-                  onChange={(e) => handleInputChange('experience', e.target.value)}
-                  className="mt-2"
-                />
-              </div>
-
-              <div>
-                <Label htmlFor="description">Describe tu experiencia</Label>
-                <Textarea
-                  id="description"
-                  placeholder="Cuéntanos sobre tu experiencia, trabajos realizados, proyectos destacados... No necesitas certificados, tu experiencia práctica es lo que cuenta."
-                  value={profileData.description}
-                  onChange={(e) => handleInputChange('description', e.target.value)}
-                  className="mt-2 min-h-[120px]"
-                />
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle>Tarifas</CardTitle>
-              <CardDescription>
-                Establece tu tarifa por hora (precio recomendado)
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
               <div>
                 <Label htmlFor="hourlyRate">Tarifa por hora (USD) *</Label>
                 <Input
@@ -163,23 +176,115 @@ const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
                   className="mt-2"
                 />
                 <p className="text-sm text-gray-600 mt-1">
-                  Esta es una tarifa base. Podrás negociar el precio final con cada cliente.
+                  Esta es tu tarifa base. Siempre puedes negociar con cada cliente.
                 </p>
               </div>
             </CardContent>
           </Card>
 
+          {/* Experiencia (Opcional) */}
+          <Card>
+            <CardHeader>
+              <CardTitle>Tu Experiencia <span className="text-sm text-gray-500">(Opcional)</span></CardTitle>
+              <CardDescription>
+                Completa solo lo que consideres importante. Tu trabajo hablará por ti.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div>
+                <Label htmlFor="experience">Años de experiencia</Label>
+                <Input
+                  id="experience"
+                  placeholder="Ej: 5 años, o 'Principiante pero motivado'"
+                  value={profileData.experience}
+                  onChange={(e) => handleInputChange('experience', e.target.value)}
+                  className="mt-2"
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="description">Cuéntanos sobre ti</Label>
+                <Textarea
+                  id="description"
+                  placeholder="Ej: Soy plomero con 3 años de experiencia. He trabajado en casas y oficinas. Me gusta resolver problemas y siempre llego puntual..."
+                  value={profileData.description}
+                  onChange={(e) => handleInputChange('description', e.target.value)}
+                  className="mt-2 min-h-[100px]"
+                />
+              </div>
+
+              {/* Habilidades adicionales */}
+              <div>
+                <Label>Habilidades adicionales</Label>
+                <div className="mt-2 space-y-2">
+                  <div className="flex gap-2">
+                    <Input
+                      placeholder="Ej: Soldadura, Atención al cliente, Inglés..."
+                      value={newSkill}
+                      onChange={(e) => setNewSkill(e.target.value)}
+                      onKeyPress={(e) => e.key === 'Enter' && addSkill()}
+                    />
+                    <Button type="button" onClick={addSkill} size="icon">
+                      <Plus className="w-4 h-4" />
+                    </Button>
+                  </div>
+                  {profileData.skills.length > 0 && (
+                    <div className="flex flex-wrap gap-2">
+                      {profileData.skills.map((skill, index) => (
+                        <span
+                          key={index}
+                          className="inline-flex items-center gap-1 bg-blue-100 text-blue-800 text-sm px-2 py-1 rounded"
+                        >
+                          {skill}
+                          <button onClick={() => removeSkill(skill)}>
+                            <X className="w-3 h-3" />
+                          </button>
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Disponibilidad */}
+          <Card>
+            <CardHeader>
+              <CardTitle>Disponibilidad</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div>
+                <Label htmlFor="availability">¿Cuándo puedes trabajar?</Label>
+                <select
+                  id="availability"
+                  value={profileData.availability}
+                  onChange={(e) => handleInputChange('availability', e.target.value)}
+                  className="mt-2 w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="flexible">Horario flexible</option>
+                  <option value="morning">Solo mañanas</option>
+                  <option value="afternoon">Solo tardes</option>
+                  <option value="evening">Solo noches</option>
+                  <option value="weekends">Solo fines de semana</option>
+                  <option value="emergency">Disponible para emergencias 24/7</option>
+                </select>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Ubicación */}
           <Card>
             <CardHeader>
               <CardTitle>Ubicación</CardTitle>
               <CardDescription>
-                Permítenos acceder a tu ubicación para conectarte con clientes cercanos
+                Te conectaremos con clientes cercanos
               </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="flex items-center gap-2 text-sm text-gray-600 mb-4">
                 <MapPin className="w-4 h-4" />
-                <span>Tu ubicación se usará para mostrar la distancia a los clientes</span>
+                <span>Tu ubicación se usa solo para mostrar distancia a clientes</span>
               </div>
               <Button variant="outline" className="w-full">
                 <MapPin className="w-4 h-4 mr-2" />
@@ -191,10 +296,14 @@ const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
           <Button 
             onClick={handleSubmit}
             className="w-full bg-blue-600 hover:bg-blue-700 text-lg py-6"
-            disabled={!profileData.name || !profileData.specialty || !profileData.experience || !profileData.hourlyRate}
+            disabled={!profileData.name || !profileData.specialty || !profileData.hourlyRate || !profileData.phone}
           >
-            Crear Perfil de Especialista
+            Crear Mi Perfil Profesional
           </Button>
+
+          <p className="text-center text-sm text-gray-600">
+            * Campos obligatorios. Puedes completar más información después de crear tu perfil.
+          </p>
         </div>
       </div>
     </div>

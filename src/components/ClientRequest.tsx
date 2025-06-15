@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowLeft, MapPin, Search } from "lucide-react";
+import { ArrowLeft, MapPin, Search, DollarSign } from "lucide-react";
 
 interface ClientRequestProps {
   onBack: () => void;
@@ -18,19 +18,49 @@ const ClientRequest = ({ onBack }: ClientRequestProps) => {
     urgency: '',
     budget: '',
     location: '',
-    contactInfo: ''
+    contactInfo: '',
+    paymentMethod: 'cash'
   });
 
   const serviceTypes = [
-    "Plomería", "Electricidad", "Carpintería", "Drywall", 
-    "Pintura", "Soldadura", "Jardinería", "Limpieza",
-    "Albañilería", "Mecánica", "Refrigeración", "Otro"
+    // Trabajos Manuales y Técnicos
+    "Plomería", "Electricidad", "Carpintería", "Soldadura", "Mecánica Automotriz",
+    "Refrigeración", "Aire Acondicionado", "Pintura", "Drywall", "Albañilería", 
+    "Techado", "Jardinería", "Paisajismo", "Poda de Árboles", "Limpieza", 
+    "Organización de Espacios", "Mudanzas", "Montaje de Muebles",
+    
+    // Servicios Profesionales
+    "Medicina General", "Especialista Médico", "Enfermería", "Ingeniería Civil",
+    "Ingeniería de Sistemas", "Ingeniería Industrial", "Abogacía", "Consultoría Legal",
+    "Contabilidad", "Declaración de Impuestos", "Arquitectura",
+    
+    // Tecnología y Diseño
+    "Desarrollo Web", "Desarrollo Móvil", "Diseño Gráfico", "Marketing Digital",
+    "Reparación de Computadoras", "Fotografía", "Videografía", "SEO",
+    
+    // Educación y Cuidado
+    "Tutorías", "Clases Particulares", "Enseñanza de Idiomas", "Niñera",
+    "Cuidado de Adultos Mayores", "Paseador de Perros", "Entrenador Personal",
+    
+    // Servicios Personales
+    "Chef Privado", "Catering", "Peluquería", "Masajes", "Organización de Eventos",
+    "Conductor Privado", "Delivery",
+    
+    // Servicios Empresariales
+    "Recursos Humanos", "Consultoría Empresarial", "Traducción", "Auditoría",
+    
+    // Servicios de Emergencia
+    "Emergencias Médicas", "Cerrajería 24/7", "Electricista de Emergencia",
+    "Veterinario de Urgencia",
+    
+    "Otro"
   ];
 
   const urgencyLevels = [
-    "Urgente (hoy)", 
-    "Pronto (esta semana)", 
-    "No hay prisa (cuando sea conveniente)"
+    "Urgente (necesito ayuda ahora)", 
+    "Hoy mismo", 
+    "Esta semana", 
+    "Flexible (cuando sea conveniente)"
   ];
 
   const handleInputChange = (field: string, value: string) => {
@@ -55,7 +85,7 @@ const ClientRequest = ({ onBack }: ClientRequestProps) => {
           </Button>
           <div>
             <h1 className="text-3xl font-bold text-gray-900">Solicitar Servicio</h1>
-            <p className="text-gray-600">Describe qué necesitas y encontraremos al especialista perfecto</p>
+            <p className="text-gray-600">Describe qué necesitas y te conectaremos con el mejor profesional</p>
           </div>
         </div>
 
@@ -63,9 +93,9 @@ const ClientRequest = ({ onBack }: ClientRequestProps) => {
           {/* Tipo de Servicio */}
           <Card>
             <CardHeader>
-              <CardTitle>¿Qué tipo de servicio necesitas?</CardTitle>
+              <CardTitle>¿Qué necesitas?</CardTitle>
               <CardDescription>
-                Selecciona la especialidad que mejor describe tu problema
+                Desde reparaciones hasta servicios profesionales y emergencias
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -77,7 +107,7 @@ const ClientRequest = ({ onBack }: ClientRequestProps) => {
                   onChange={(e) => handleInputChange('serviceType', e.target.value)}
                   className="mt-2 w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
-                  <option value="">Selecciona un servicio</option>
+                  <option value="">Selecciona el servicio que necesitas</option>
                   {serviceTypes.map((service, index) => (
                     <option key={index} value={service}>{service}</option>
                   ))}
@@ -89,9 +119,9 @@ const ClientRequest = ({ onBack }: ClientRequestProps) => {
           {/* Descripción del Problema */}
           <Card>
             <CardHeader>
-              <CardTitle>Describe tu problema</CardTitle>
+              <CardTitle>Explica tu situación</CardTitle>
               <CardDescription>
-                Proporciona todos los detalles posibles para ayudar al especialista
+                Mientras más detalles proporciones, mejor podremos ayudarte
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -99,7 +129,7 @@ const ClientRequest = ({ onBack }: ClientRequestProps) => {
                 <Label htmlFor="description">Descripción detallada *</Label>
                 <Textarea
                   id="description"
-                  placeholder="Ej: Se tapó la cañería del baño principal, el agua no drena y hay un olor desagradable. El problema comenzó hace 2 días..."
+                  placeholder="Ej: Se tapó la cañería del baño principal, el agua no drena y hay un olor desagradable. El problema comenzó hace 2 días... O: Necesito un doctor para revisar una herida en el brazo, no es grave pero quiero estar seguro..."
                   value={requestData.description}
                   onChange={(e) => handleInputChange('description', e.target.value)}
                   className="mt-2 min-h-[120px]"
@@ -112,9 +142,6 @@ const ClientRequest = ({ onBack }: ClientRequestProps) => {
           <Card>
             <CardHeader>
               <CardTitle>Detalles del Trabajo</CardTitle>
-              <CardDescription>
-                Ayúdanos a encontrar al especialista adecuado
-              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
@@ -136,14 +163,48 @@ const ClientRequest = ({ onBack }: ClientRequestProps) => {
                 <Label htmlFor="budget">Presupuesto estimado (USD)</Label>
                 <Input
                   id="budget"
-                  placeholder="Ej: 50-100"
+                  placeholder="Ej: 50-100, o 'Negociable'"
                   value={requestData.budget}
                   onChange={(e) => handleInputChange('budget', e.target.value)}
                   className="mt-2"
                 />
                 <p className="text-sm text-gray-600 mt-1">
-                  Opcional. Esto ayuda a los especialistas a hacer mejores ofertas.
+                  Opcional. Esto ayuda a los profesionales a hacer mejores ofertas.
                 </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Método de Pago */}
+          <Card>
+            <CardHeader>
+              <CardTitle>Método de Pago</CardTitle>
+              <CardDescription>
+                ¿Cómo prefieres pagar?
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div>
+                <Label htmlFor="paymentMethod">Método de pago preferido</Label>
+                <select
+                  id="paymentMethod"
+                  value={requestData.paymentMethod}
+                  onChange={(e) => handleInputChange('paymentMethod', e.target.value)}
+                  className="mt-2 w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="cash">Efectivo</option>
+                  <option value="transfer">Transferencia bancaria</option>
+                  <option value="card">Tarjeta de crédito/débito (a través de la app)</option>
+                  <option value="negotiable">Negociable con el profesional</option>
+                </select>
+                {requestData.paymentMethod === 'card' && (
+                  <div className="mt-2 p-3 bg-blue-50 rounded-md">
+                    <div className="flex items-center gap-2 text-blue-700">
+                      <DollarSign className="w-4 h-4" />
+                      <span className="text-sm">Pago seguro procesado por Stripe. Se cobrará una comisión del 3% del servicio.</span>
+                    </div>
+                  </div>
+                )}
               </div>
             </CardContent>
           </Card>
@@ -152,13 +213,10 @@ const ClientRequest = ({ onBack }: ClientRequestProps) => {
           <Card>
             <CardHeader>
               <CardTitle>Ubicación y Contacto</CardTitle>
-              <CardDescription>
-                Información necesaria para coordinar el servicio
-              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
-                <Label htmlFor="location">Dirección aproximada</Label>
+                <Label htmlFor="location">Dirección o zona</Label>
                 <Input
                   id="location"
                   placeholder="Ej: Sector Centro, cerca del parque principal"
@@ -169,10 +227,10 @@ const ClientRequest = ({ onBack }: ClientRequestProps) => {
               </div>
 
               <div>
-                <Label htmlFor="contactInfo">Información de contacto *</Label>
+                <Label htmlFor="contactInfo">Tu número de teléfono *</Label>
                 <Input
                   id="contactInfo"
-                  placeholder="Tu número de teléfono"
+                  placeholder="Para que los profesionales puedan contactarte"
                   value={requestData.contactInfo}
                   onChange={(e) => handleInputChange('contactInfo', e.target.value)}
                   className="mt-2"
@@ -181,7 +239,7 @@ const ClientRequest = ({ onBack }: ClientRequestProps) => {
 
               <div className="flex items-center gap-2 text-sm text-gray-600">
                 <MapPin className="w-4 h-4" />
-                <span>Usaremos tu ubicación para encontrar especialistas cercanos</span>
+                <span>Buscaremos profesionales cerca de tu ubicación</span>
               </div>
             </CardContent>
           </Card>
@@ -193,7 +251,7 @@ const ClientRequest = ({ onBack }: ClientRequestProps) => {
             disabled={!requestData.serviceType || !requestData.description || !requestData.urgency || !requestData.contactInfo}
           >
             <Search className="w-4 h-4 mr-2" />
-            Buscar Especialistas Disponibles
+            Buscar Profesionales Disponibles
           </Button>
         </div>
       </div>
