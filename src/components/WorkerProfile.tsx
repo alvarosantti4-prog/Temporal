@@ -26,7 +26,9 @@ const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
     "Plomería", "Electricidad", "Carpintería", "Drywall", 
     "Pintura", "Soldadura", "Jardinería", "Limpieza",
     "Albañilería", "Mecánica", "Refrigeración", "Marketing",
-    "Diseño Gráfico", "Recursos Humanos", "Contabilidad", "Otro"
+    "Diseño Gráfico", "Recursos Humanos", "Contabilidad", 
+    "Paseador de perros", "Niñera", "Cuidado de adultos mayores",
+    "Tutorías", "Clases particulares", "Mudanzas", "Otro"
   ];
 
   const handleInputChange = (field: string, value: string) => {
@@ -44,7 +46,6 @@ const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="max-w-2xl mx-auto">
-        {/* Header with role switch */}
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center gap-4">
             <Button variant="ghost" size="icon" onClick={onBack}>
@@ -66,7 +67,6 @@ const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
         </div>
 
         <div className="space-y-6">
-          {/* Información Personal */}
           <Card>
             <CardHeader>
               <CardTitle>Información Personal</CardTitle>
