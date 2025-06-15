@@ -1,9 +1,9 @@
-
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { ArrowLeft, Search, Star, MapPin, User } from "lucide-react";
+import { ArrowLeft, Search, Star, MapPin, User, Locate } from "lucide-react";
+import { useGeolocation } from "@/hooks/useGeolocation";
 
 interface ServiceSearchProps {
   onBack: () => void;
@@ -14,6 +14,7 @@ interface ServiceSearchProps {
 const ServiceSearch = ({ onBack, onSwitchToWorker, onSearchResults }: ServiceSearchProps) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [showResults, setShowResults] = useState(false);
+  const { latitude, longitude, error, loading, getCurrentLocation, hasLocation } = useGeolocation();
 
   const mockWorkers = [
     {
@@ -63,6 +64,13 @@ const ServiceSearch = ({ onBack, onSwitchToWorker, onSearchResults }: ServiceSea
     }
   };
 
+  const getLocationText = () => {
+    if (loading) return "Obteniendo ubicación...";
+    if (error) return `Error: ${error}`;
+    if (hasLocation) return `Ubicación: ${latitude?.toFixed(4)}, ${longitude?.toFixed(4)}`;
+    return "Obtener ubicación actual";
+  };
+
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="max-w-2xl mx-auto">
@@ -88,8 +96,50 @@ const ServiceSearch = ({ onBack, onSwitchToWorker, onSearchResults }: ServiceSea
         </div>
 
         {!showResults ? (
-          /* Simple Search Input */
           <div className="space-y-6">
+            {/* Location Card */}
+            <Card className="border-blue-200">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <MapPin className="w-5 h-5 text-blue-600" />
+                    <div>
+                      <p className="font-medium text-gray-900">Tu ubicación</p>
+                      <p className="text-sm text-gray-600">
+                        {hasLocation 
+                          ? "Ubicación detectada - buscando especialistas cercanos" 
+                          : "Permite ubicación para encontrar especialistas cerca"
+                        }
+                      </p>
+                    </div>
+                  </div>
+                  <Button
+                    variant="outline"
+                    onClick={getCurrentLocation}
+                    disabled={loading}
+                    className="flex items-center gap-2 border-blue-600 text-blue-600 hover:bg-blue-50"
+                  >
+                    <Locate className="w-4 h-4" />
+                    {loading ? "Ubicando..." : hasLocation ? "Actualizar" : "Ubicar"}
+                  </Button>
+                </div>
+                {(error || hasLocation) && (
+                  <div className="mt-3 text-sm">
+                    {error ? (
+                      <p className="text-red-600 flex items-center gap-2">
+                        <span>⚠️</span> {error}
+                      </p>
+                    ) : (
+                      <p className="text-green-600 flex items-center gap-2">
+                        <span>✅</span> Ubicación obtenida correctamente
+                      </p>
+                    )}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+
+            {/* Search Input */}
             <Card>
               <CardContent className="p-8">
                 <div className="space-y-4">
@@ -113,7 +163,12 @@ const ServiceSearch = ({ onBack, onSwitchToWorker, onSearchResults }: ServiceSea
                   
                   <div className="flex items-center gap-2 text-sm text-gray-600">
                     <MapPin className="w-4 h-4" />
-                    <span>Te mostraremos especialistas cerca de tu ubicación</span>
+                    <span>
+                      {hasLocation 
+                        ? "Te mostraremos especialistas cerca de tu ubicación actual"
+                        : "Activa la ubicación para ver especialistas cercanos"
+                      }
+                    </span>
                   </div>
                 </div>
               </CardContent>

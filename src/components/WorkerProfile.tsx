@@ -4,7 +4,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowLeft, Star, MapPin, Search, Plus, X } from "lucide-react";
+import { ArrowLeft, Star, MapPin, Search, Plus, X, Locate } from "lucide-react";
+import { useGeolocation } from "@/hooks/useGeolocation";
 
 interface WorkerProfileProps {
   onBack: () => void;
@@ -31,6 +32,7 @@ const WorkerProfile = ({ onBack, onSwitchToClient, userConfig }: WorkerProfilePr
   });
 
   const [newSkill, setNewSkill] = useState('');
+  const { latitude, longitude, error, loading, getCurrentLocation, hasLocation } = useGeolocation();
 
   const specialties = [
     // Trabajos Manuales y Técnicos
@@ -98,7 +100,11 @@ const WorkerProfile = ({ onBack, onSwitchToClient, userConfig }: WorkerProfilePr
   };
 
   const handleSubmit = () => {
-    console.log('Perfil de trabajador creado:', profileData);
+    const completeProfile = {
+      ...profileData,
+      location: hasLocation ? { latitude, longitude } : null
+    };
+    console.log('Perfil de trabajador creado:', completeProfile);
     // Aquí se implementaría el guardado del perfil
   };
 
@@ -363,23 +369,69 @@ const WorkerProfile = ({ onBack, onSwitchToClient, userConfig }: WorkerProfilePr
             </CardContent>
           </Card>
 
-          {/* Ubicación */}
-          <Card>
+          {/* Ubicación Mejorada */}
+          <Card className="border-blue-200">
             <CardHeader>
-              <CardTitle>Ubicación</CardTitle>
+              <CardTitle className="flex items-center gap-2">
+                <MapPin className="w-5 h-5 text-blue-600" />
+                Ubicación de Trabajo
+              </CardTitle>
               <CardDescription>
-                Te conectaremos con clientes cercanos
+                Te conectaremos con clientes cerca de tu ubicación actual. Ideal si estás de viaje o trabajas en diferentes zonas.
               </CardDescription>
             </CardHeader>
-            <CardContent>
-              <div className="flex items-center gap-2 text-sm text-gray-600 mb-4">
-                <MapPin className="w-4 h-4" />
-                <span>Tu ubicación se usa solo para mostrar distancia a clientes</span>
+            <CardContent className="space-y-4">
+              <div className="flex items-center justify-between p-4 bg-blue-50 rounded-lg">
+                <div className="flex items-center gap-3">
+                  <MapPin className="w-5 h-5 text-blue-600" />
+                  <div>
+                    <p className="font-medium text-gray-900">
+                      {hasLocation ? "Ubicación detectada" : "Ubicación no detectada"}
+                    </p>
+                    <p className="text-sm text-gray-600">
+                      {hasLocation 
+                        ? "Los clientes verán que estás disponible en esta zona"
+                        : "Permite acceso para que los clientes cercanos te encuentren"
+                      }
+                    </p>
+                  </div>
+                </div>
+                <Button
+                  variant="outline"
+                  onClick={getCurrentLocation}
+                  disabled={loading}
+                  className="flex items-center gap-2 border-blue-600 text-blue-600 hover:bg-blue-50"
+                >
+                  <Locate className="w-4 h-4" />
+                  {loading ? "Ubicando..." : hasLocation ? "Actualizar" : "Obtener Ubicación"}
+                </Button>
               </div>
-              <Button variant="outline" className="w-full border-green-600 text-green-600 hover:bg-green-50">
-                <MapPin className="w-4 h-4 mr-2" />
-                Permitir Acceso a Ubicación
-              </Button>
+              
+              {error && (
+                <div className="p-3 bg-red-50 border border-red-200 rounded-lg">
+                  <p className="text-sm text-red-600 flex items-center gap-2">
+                    <span>⚠️</span> {error}
+                  </p>
+                  <p className="text-xs text-red-500 mt-1">
+                    Puedes continuar sin ubicación, pero será más difícil que los clientes te encuentren.
+                  </p>
+                </div>
+              )}
+
+              {hasLocation && (
+                <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
+                  <p className="text-sm text-green-600 flex items-center gap-2">
+                    <span>✅</span> Ubicación registrada correctamente
+                  </p>
+                  <p className="text-xs text-green-600 mt-1">
+                    Coordenadas: {latitude?.toFixed(6)}, {longitude?.toFixed(6)}
+                  </p>
+                </div>
+              )}
+
+              <div className="text-xs text-gray-500 bg-gray-50 p-3 rounded-lg">
+                💡 <strong>Privacidad:</strong> Tu ubicación exacta nunca se comparte. Los clientes solo ven la distancia aproximada y tu disponibilidad en la zona.
+              </div>
             </CardContent>
           </Card>
 
