@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -25,19 +24,19 @@ const FeedbackModal = ({ isOpen, onOpenChange }: FeedbackModalProps) => {
   const [needsEmailSetup, setNeedsEmailSetup] = useState(false);
   const { toast } = useToast();
 
-  // Configuración EmailJS (el usuario necesitará configurar estos valores)
-  const EMAILJS_SERVICE_ID = 'your_service_id'; // Usuario debe reemplazar
-  const EMAILJS_TEMPLATE_ID = 'your_template_id'; // Usuario debe reemplazar  
-  const EMAILJS_PUBLIC_KEY = 'your_public_key'; // Usuario debe reemplazar
+  // Configuración EmailJS - REEMPLAZA CON TUS VALORES REALES
+  const EMAILJS_SERVICE_ID = 'TU_SERVICE_ID_AQUI'; // Reemplaza con tu Service ID
+  const EMAILJS_TEMPLATE_ID = 'TU_TEMPLATE_ID_AQUI'; // Reemplaza con tu Template ID  
+  const EMAILJS_PUBLIC_KEY = 'TU_PUBLIC_KEY_AQUI'; // Reemplaza con tu Public Key
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
     // Verificar si EmailJS está configurado
-    if (EMAILJS_SERVICE_ID === 'your_service_id' || 
-        EMAILJS_TEMPLATE_ID === 'your_template_id' || 
-        EMAILJS_PUBLIC_KEY === 'your_public_key') {
+    if (EMAILJS_SERVICE_ID === 'TU_SERVICE_ID_AQUI' || 
+        EMAILJS_TEMPLATE_ID === 'TU_TEMPLATE_ID_AQUI' || 
+        EMAILJS_PUBLIC_KEY === 'TU_PUBLIC_KEY_AQUI') {
       setNeedsEmailSetup(true);
       setIsSubmitting(false);
       return;
@@ -50,8 +49,7 @@ const FeedbackModal = ({ isOpen, onOpenChange }: FeedbackModalProps) => {
         message: message,
         user_email: email || 'No proporcionado',
         rating: rating ? `${rating} estrellas` : 'No calificado',
-        timestamp: new Date().toLocaleString('es-ES'),
-        app_name: 'Temporal'
+        timestamp: new Date().toLocaleString('es-ES')
       };
 
       console.log('Enviando feedback:', templateParams);
