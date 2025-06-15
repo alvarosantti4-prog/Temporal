@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Plus, X, Image, Star } from "lucide-react";
+import { Plus, X, Image } from "lucide-react";
 
 interface WorkSample {
   id: string;
@@ -16,15 +16,14 @@ interface WorkSample {
 interface WorkPortfolioProps {
   samples: WorkSample[];
   onSamplesChange: (samples: WorkSample[]) => void;
-  isPremium?: boolean;
 }
 
-const WorkPortfolio = ({ samples, onSamplesChange, isPremium = false }: WorkPortfolioProps) => {
+const WorkPortfolio = ({ samples, onSamplesChange }: WorkPortfolioProps) => {
   const [newSample, setNewSample] = useState({ title: '', description: '', image: '' });
   const [isAdding, setIsAdding] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const maxSamples = isPremium ? 10 : 3; // Premium permite más imágenes
+  const maxSamples = 5; // Gratis para todos - límite razonable
 
   const handleImageSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -77,12 +76,9 @@ const WorkPortfolio = ({ samples, onSamplesChange, isPremium = false }: WorkPort
         <CardTitle className="flex items-center gap-2">
           <Image className="w-5 h-5 text-amber-600" />
           Portfolio de Trabajos
-          {isPremium && <Star className="w-4 h-4 text-purple-600" />}
         </CardTitle>
         <CardDescription>
-          Muestra ejemplos de tu trabajo para generar más confianza
-          {!isPremium && ` (máximo ${maxSamples} imágenes)`}
-          {isPremium && ` (máximo ${maxSamples} imágenes - Premium)`}
+          Muestra ejemplos de tu trabajo para generar más confianza (máximo {maxSamples} imágenes - gratis para todos)
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -214,13 +210,25 @@ const WorkPortfolio = ({ samples, onSamplesChange, isPremium = false }: WorkPort
           </>
         )}
 
-        {!canAddMore && !isPremium && (
-          <div className="text-center p-4 bg-purple-50 rounded-lg border border-purple-200">
-            <p className="text-sm text-purple-700 mb-2">
+        {!canAddMore && (
+          <div className="text-center p-4 bg-amber-50 rounded-lg border border-amber-200">
+            <p className="text-sm text-amber-700 mb-2">
               ¡Has alcanzado el límite de {maxSamples} imágenes!
             </p>
-            <p className="text-xs text-purple-600">
-              Actualiza a Premium para subir hasta {10} imágenes de tus trabajos
+            <p className="text-xs text-amber-600">
+              Este límite nos ayuda a mantener perfiles organizados y fáciles de navegar
+            </p>
+          </div>
+        )}
+
+        {samples.length === 0 && (
+          <div className="text-center p-6 bg-gray-50 rounded-lg border border-gray-200">
+            <Image className="w-12 h-12 text-gray-400 mx-auto mb-3" />
+            <p className="text-sm text-gray-600 mb-2">
+              Aún no tienes ejemplos de trabajo
+            </p>
+            <p className="text-xs text-gray-500">
+              Agregar fotos de trabajos completados genera 3x más confianza con los clientes
             </p>
           </div>
         )}
