@@ -2,10 +2,9 @@
 import { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'app.lovable.bc4aaf5a7b464e7d9873e639b8bc2192',
+  appId: 'app.lovable.temporal',
   appName: 'Temporal',
   webDir: 'dist',
-  // Eliminamos la configuración del servidor para que use los archivos locales
   plugins: {
     SplashScreen: {
       launchShowDuration: 2000,
