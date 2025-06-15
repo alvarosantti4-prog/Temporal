@@ -1,13 +1,25 @@
-
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { MapPin, Search, Star, Users } from "lucide-react";
 
 interface WelcomeSectionProps {
   onNavigate: (view: 'home' | 'search' | 'worker' | 'client') => void;
+  userConfig: any;
 }
 
-const WelcomeSection = ({ onNavigate }: WelcomeSectionProps) => {
+const WelcomeSection = ({ onNavigate, userConfig }: WelcomeSectionProps) => {
+  const getCurrencySymbol = () => {
+    const symbols: any = {
+      'PEN': 'S/',
+      'USD': '$',
+      'EUR': '€',
+      'COP': '$',
+      'MXN': '$',
+      'ARS': '$'
+    };
+    return symbols[userConfig?.currency] || '$';
+  };
+
   return (
     <div className="container mx-auto px-4 py-8">
       {/* Header */}
@@ -20,7 +32,9 @@ const WelcomeSection = ({ onNavigate }: WelcomeSectionProps) => {
         </p>
         <div className="flex items-center justify-center gap-2 text-blue-600">
           <MapPin className="w-5 h-5" />
-          <span className="text-sm font-medium">Encuentra profesionales cerca de ti</span>
+          <span className="text-sm font-medium">
+            Encuentra profesionales cerca de ti • Moneda: {getCurrencySymbol()} {userConfig?.currency}
+          </span>
         </div>
       </div>
 

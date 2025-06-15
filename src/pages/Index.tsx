@@ -1,19 +1,48 @@
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import WelcomeSection from "@/components/WelcomeSection";
 import ServiceSearch from "@/components/ServiceSearch";
 import WorkerProfile from "@/components/WorkerProfile";
 import ClientRequest from "@/components/ClientRequest";
 import SearchResults from "@/components/SearchResults";
+import InitialSetup from "@/components/InitialSetup";
+
+interface UserConfig {
+  language: string;
+  country: string;
+  currency: string;
+  email: string;
+  phone: string;
+}
 
 const Index = () => {
-  const [currentView, setCurrentView] = useState<'home' | 'search' | 'worker' | 'client' | 'results'>('home');
+  const [currentView, setCurrentView] = useState<'setup' | 'home' | 'search' | 'worker' | 'client' | 'results'>('setup');
   const [searchQuery, setSearchQuery] = useState('');
+  const [userConfig, setUserConfig] = useState<UserConfig | null>(null);
+
+  useEffect(() => {
+    // Verificar si ya hay configuración guardada
+    const savedConfig = localStorage.getItem('temporal_user_config');
+    if (savedConfig) {
+      const config = JSON.parse(savedConfig);
+      setUserConfig(config);
+      setCurrentView('home');
+    }
+  }, []);
+
+  const handleSetupComplete = (config: UserConfig) => {
+    setUserConfig(config);
+    setCurrentView('home');
+  };
 
   const handleSearchResults = (query: string) => {
     setSearchQuery(query);
     setCurrentView('results');
   };
+
+  if (currentView === 'setup') {
+    return <InitialSetup onComplete={handleSetupComplete} />;
+  }
 
   const renderContent = () => {
     switch (currentView) {
@@ -30,19 +59,26 @@ const Index = () => {
           <WorkerProfile 
             onBack={() => setCurrentView('home')} 
             onSwitchToClient={() => setCurrentView('search')}
+            userConfig={userConfig}
           />
         );
       case 'client':
-        return <ClientRequest onBack={() => setCurrentView('home')} />;
+        return (
+          <ClientRequest 
+            onBack={() => setCurrentView('home')} 
+            userConfig={userConfig}
+          />
+        );
       case 'results':
         return (
           <SearchResults 
             onBack={() => setCurrentView('client')} 
             searchQuery={searchQuery}
+            userConfig={userConfig}
           />
         );
       default:
-        return <WelcomeSection onNavigate={setCurrentView} />;
+        return <WelcomeSection onNavigate={setCurrentView} userConfig={userConfig} />;
     }
   };
 

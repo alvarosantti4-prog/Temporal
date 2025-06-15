@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Filter, SortAsc } from "lucide-react";
@@ -10,7 +9,7 @@ interface SearchResultsProps {
   searchQuery: string;
 }
 
-const SearchResults = ({ onBack, searchQuery }: SearchResultsProps) => {
+const SearchResults = ({ onBack, searchQuery, userConfig }: SearchResultsProps & { userConfig: any }) => {
   const [sortBy, setSortBy] = useState('rating');
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [selectedWorker, setSelectedWorker] = useState<any>(null);
@@ -126,6 +125,7 @@ const SearchResults = ({ onBack, searchQuery }: SearchResultsProps) => {
               worker={worker}
               onContactWorker={handleContactWorker}
               onPayWorker={handlePayWorker}
+              userConfig={userConfig}
             />
           ))}
         </div>

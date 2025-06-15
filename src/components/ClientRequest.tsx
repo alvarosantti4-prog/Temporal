@@ -1,25 +1,27 @@
-
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowLeft, MapPin, Search, DollarSign } from "lucide-react";
+import { ArrowLeft, MapPin, Search, DollarSign, AlertTriangle, Mail, Bell } from "lucide-react";
 
 interface ClientRequestProps {
   onBack: () => void;
+  userConfig: any;
 }
 
-const ClientRequest = ({ onBack }: ClientRequestProps) => {
+const ClientRequest = ({ onBack, userConfig }: ClientRequestProps) => {
   const [requestData, setRequestData] = useState({
     serviceType: '',
     description: '',
     urgency: '',
     budget: '',
     location: '',
-    contactInfo: '',
-    paymentMethod: 'cash'
+    contactInfo: userConfig?.phone || '',
+    email: userConfig?.email || '',
+    paymentMethod: 'cash',
+    notifyUrgent: false
   });
 
   const serviceTypes = [
@@ -63,16 +65,62 @@ const ClientRequest = ({ onBack }: ClientRequestProps) => {
     "Flexible (cuando sea conveniente)"
   ];
 
-  const handleInputChange = (field: string, value: string) => {
+  const getCurrencySymbol = () => {
+    const symbols: any = {
+      'PEN': 'S/',
+      'USD': '$',
+      'EUR': '€',
+      'COP': '$',
+      'MXN': '$',
+      'ARS': '$'
+    };
+    return symbols[userConfig?.currency] || '$';
+  };
+
+  const handleInputChange = (field: string, value: string | boolean) => {
     setRequestData(prev => ({
       ...prev,
       [field]: value
     }));
   };
 
+  const triggerNotification = () => {
+    if (requestData.urgency === "Urgente (necesito ayuda ahora)") {
+      // Doble notificación para urgencias
+      console.log('🔔🔔 NOTIFICACIÓN URGENTE ENVIADA A ESPECIALISTAS');
+      // Simular doble sonido
+      if ('Notification' in window) {
+        new Notification('¡Trabajo Urgente Disponible!', {
+          body: `${requestData.serviceType} - Atención inmediata requerida`,
+          icon: '/favicon.ico'
+        });
+        setTimeout(() => {
+          new Notification('¡Trabajo Urgente Disponible!', {
+            body: 'Segunda notificación - Respuesta inmediata necesaria',
+            icon: '/favicon.ico'
+          });
+        }, 1000);
+      }
+    } else {
+      // Notificación simple
+      console.log('🔔 Notificación enviada a especialistas');
+      if ('Notification' in window) {
+        new Notification('Nuevo Trabajo Disponible', {
+          body: `${requestData.serviceType} - ${requestData.urgency}`,
+          icon: '/favicon.ico'
+        });
+      }
+    }
+  };
+
   const handleSubmit = () => {
     console.log('Solicitud de cliente creada:', requestData);
-    // Aquí se implementaría la búsqueda de especialistas
+    triggerNotification();
+    
+    // Solicitar permisos de notificación si no están concedidos
+    if ('Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission();
+    }
   };
 
   return (
@@ -157,13 +205,21 @@ const ClientRequest = ({ onBack }: ClientRequestProps) => {
                     <option key={index} value={level}>{level}</option>
                   ))}
                 </select>
+                {requestData.urgency === "Urgente (necesito ayuda ahora)" && (
+                  <div className="mt-2 p-3 bg-red-50 rounded-md border border-red-200">
+                    <div className="flex items-center gap-2 text-red-700">
+                      <AlertTriangle className="w-4 h-4" />
+                      <span className="text-sm font-medium">Los especialistas recibirán doble notificación para atención inmediata</span>
+                    </div>
+                  </div>
+                )}
               </div>
 
               <div>
-                <Label htmlFor="budget">Presupuesto estimado (USD)</Label>
+                <Label htmlFor="budget">Presupuesto estimado ({getCurrencySymbol()} {userConfig?.currency})</Label>
                 <Input
                   id="budget"
-                  placeholder="Ej: 50-100, o 'Negociable'"
+                  placeholder={`Ej: ${getCurrencySymbol()}50-100, o 'Negociable'`}
                   value={requestData.budget}
                   onChange={(e) => handleInputChange('budget', e.target.value)}
                   className="mt-2"
@@ -175,46 +231,38 @@ const ClientRequest = ({ onBack }: ClientRequestProps) => {
             </CardContent>
           </Card>
 
-          {/* Método de Pago */}
+          {/* Información de Contacto */}
           <Card>
             <CardHeader>
-              <CardTitle>Método de Pago</CardTitle>
+              <CardTitle>Información de Contacto</CardTitle>
               <CardDescription>
-                ¿Cómo prefieres pagar?
+                Para que los profesionales puedan contactarte directamente
               </CardDescription>
             </CardHeader>
-            <CardContent>
-              <div>
-                <Label htmlFor="paymentMethod">Método de pago preferido</Label>
-                <select
-                  id="paymentMethod"
-                  value={requestData.paymentMethod}
-                  onChange={(e) => handleInputChange('paymentMethod', e.target.value)}
-                  className="mt-2 w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                >
-                  <option value="cash">Efectivo</option>
-                  <option value="transfer">Transferencia bancaria</option>
-                  <option value="card">Tarjeta de crédito/débito (a través de la app)</option>
-                  <option value="negotiable">Negociable con el profesional</option>
-                </select>
-                {requestData.paymentMethod === 'card' && (
-                  <div className="mt-2 p-3 bg-blue-50 rounded-md">
-                    <div className="flex items-center gap-2 text-blue-700">
-                      <DollarSign className="w-4 h-4" />
-                      <span className="text-sm">Pago seguro procesado por Stripe. Se cobrará una comisión del 3% del servicio.</span>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Ubicación y Contacto */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Ubicación y Contacto</CardTitle>
-            </CardHeader>
             <CardContent className="space-y-4">
+              <div>
+                <Label htmlFor="email">Correo electrónico *</Label>
+                <Input
+                  id="email"
+                  type="email"
+                  placeholder="tu@email.com"
+                  value={requestData.email}
+                  onChange={(e) => handleInputChange('email', e.target.value)}
+                  className="mt-2"
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="contactInfo">Tu número de WhatsApp *</Label>
+                <Input
+                  id="contactInfo"
+                  placeholder="Para coordinación directa"
+                  value={requestData.contactInfo}
+                  onChange={(e) => handleInputChange('contactInfo', e.target.value)}
+                  className="mt-2"
+                />
+              </div>
+
               <div>
                 <Label htmlFor="location">Dirección o zona</Label>
                 <Input
@@ -226,20 +274,43 @@ const ClientRequest = ({ onBack }: ClientRequestProps) => {
                 />
               </div>
 
-              <div>
-                <Label htmlFor="contactInfo">Tu número de teléfono *</Label>
-                <Input
-                  id="contactInfo"
-                  placeholder="Para que los profesionales puedan contactarte"
-                  value={requestData.contactInfo}
-                  onChange={(e) => handleInputChange('contactInfo', e.target.value)}
-                  className="mt-2"
-                />
-              </div>
-
               <div className="flex items-center gap-2 text-sm text-gray-600">
                 <MapPin className="w-4 h-4" />
                 <span>Buscaremos profesionales cerca de tu ubicación</span>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Método de Pago */}
+          <Card>
+            <CardHeader>
+              <CardTitle>Método de Pago</CardTitle>
+              <CardDescription>
+                ¿Cómo prefieres pagar? (Comisión de Temporal: 5% del valor del servicio)
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div>
+                <Label htmlFor="paymentMethod">Método de pago preferido</Label>
+                <select
+                  id="paymentMethod"
+                  value={requestData.paymentMethod}
+                  onChange={(e) => handleInputChange('paymentMethod', e.target.value)}
+                  className="mt-2 w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="cash">Efectivo (pago directo + comisión a Temporal)</option>
+                  <option value="transfer">Transferencia bancaria</option>
+                  <option value="card">Tarjeta de crédito/débito (a través de la app)</option>
+                  <option value="temporal-escrow">Pago seguro con garantía Temporal</option>
+                </select>
+                {requestData.paymentMethod === 'temporal-escrow' && (
+                  <div className="mt-2 p-3 bg-green-50 rounded-md">
+                    <div className="flex items-center gap-2 text-green-700">
+                      <DollarSign className="w-4 h-4" />
+                      <span className="text-sm">Pago seguro: El dinero se retiene hasta completar el trabajo. Garantía de satisfacción.</span>
+                    </div>
+                  </div>
+                )}
               </div>
             </CardContent>
           </Card>
@@ -248,10 +319,13 @@ const ClientRequest = ({ onBack }: ClientRequestProps) => {
           <Button 
             onClick={handleSubmit}
             className="w-full bg-blue-600 hover:bg-blue-700 text-lg py-6"
-            disabled={!requestData.serviceType || !requestData.description || !requestData.urgency || !requestData.contactInfo}
+            disabled={!requestData.serviceType || !requestData.description || !requestData.urgency || !requestData.contactInfo || !requestData.email}
           >
             <Search className="w-4 h-4 mr-2" />
             Buscar Profesionales Disponibles
+            {requestData.urgency === "Urgente (necesito ayuda ahora)" && (
+              <Bell className="w-4 h-4 ml-2 animate-pulse" />
+            )}
           </Button>
         </div>
       </div>
