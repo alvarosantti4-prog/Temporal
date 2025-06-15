@@ -113,7 +113,7 @@ const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
                   id="specialty"
                   value={profileData.specialty}
                   onChange={(e) => handleInputChange('specialty', e.target.value)}
-                  className="mt-2 w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="mt-2 w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
                 >
                   <option value="">Selecciona una especialidad</option>
                   {specialties.map((spec, index) => (
@@ -191,7 +191,7 @@ const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
 
           <Button 
             onClick={handleSubmit}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-lg py-6"
+            className="w-full bg-green-600 hover:bg-green-700 text-lg py-6"
             disabled={!profileData.name || !profileData.specialty || !profileData.experience || !profileData.hourlyRate}
           >
             Crear Perfil de Especialista
