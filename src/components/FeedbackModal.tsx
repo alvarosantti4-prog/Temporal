@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -21,26 +22,16 @@ const FeedbackModal = ({ isOpen, onOpenChange }: FeedbackModalProps) => {
   const [email, setEmail] = useState('');
   const [rating, setRating] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [needsEmailSetup, setNeedsEmailSetup] = useState(false);
   const { toast } = useToast();
 
-  // Configuración EmailJS - REEMPLAZA CON TUS VALORES REALES
-  const EMAILJS_SERVICE_ID = 'TU_SERVICE_ID_AQUI'; // Reemplaza con tu Service ID
-  const EMAILJS_TEMPLATE_ID = 'TU_TEMPLATE_ID_AQUI'; // Reemplaza con tu Template ID  
-  const EMAILJS_PUBLIC_KEY = 'TU_PUBLIC_KEY_AQUI'; // Reemplaza con tu Public Key
+  // Configuración EmailJS - ¡YA CONFIGURADO!
+  const EMAILJS_SERVICE_ID = 'service_x0jx62b';
+  const EMAILJS_TEMPLATE_ID = 'template_zq98806';
+  const EMAILJS_PUBLIC_KEY = 'OnJJHTrv804qMfI01';
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-
-    // Verificar si EmailJS está configurado
-    if (EMAILJS_SERVICE_ID === 'TU_SERVICE_ID_AQUI' || 
-        EMAILJS_TEMPLATE_ID === 'TU_TEMPLATE_ID_AQUI' || 
-        EMAILJS_PUBLIC_KEY === 'TU_PUBLIC_KEY_AQUI') {
-      setNeedsEmailSetup(true);
-      setIsSubmitting(false);
-      return;
-    }
 
     try {
       // Preparar datos para enviar
@@ -96,64 +87,6 @@ const FeedbackModal = ({ isOpen, onOpenChange }: FeedbackModalProps) => {
     { value: 'feature', label: 'Nueva funcionalidad', icon: Star },
     { value: 'general', label: 'Comentario general', icon: Heart }
   ];
-
-  if (needsEmailSetup) {
-    return (
-      <Dialog open={isOpen} onOpenChange={onOpenChange}>
-        <DialogContent className="max-w-md mx-auto">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <AlertCircle className="w-5 h-5 text-orange-600" />
-              Configuración de Email Requerida
-            </DialogTitle>
-            <DialogDescription>
-              Para que el feedback funcione, necesitas configurar EmailJS:
-            </DialogDescription>
-          </DialogHeader>
-
-          <div className="space-y-4">
-            <div className="bg-blue-50 p-4 rounded-lg">
-              <h4 className="font-semibold mb-2">Pasos a seguir:</h4>
-              <ol className="list-decimal list-inside space-y-1 text-sm">
-                <li>Ve a <a href="https://emailjs.com" target="_blank" className="text-blue-600 underline">emailjs.com</a></li>
-                <li>Crea una cuenta gratuita</li>
-                <li>Configura un servicio de email (Gmail recomendado)</li>
-                <li>Crea una plantilla de email</li>
-                <li>Obtén tus claves y actualiza el código</li>
-              </ol>
-            </div>
-
-            <div className="bg-gray-50 p-3 rounded text-xs">
-              <p className="font-mono">
-                SERVICE_ID: {EMAILJS_SERVICE_ID}<br/>
-                TEMPLATE_ID: {EMAILJS_TEMPLATE_ID}<br/>
-                PUBLIC_KEY: {EMAILJS_PUBLIC_KEY}
-              </p>
-            </div>
-
-            <div className="flex gap-3">
-              <Button
-                variant="outline"
-                onClick={() => {
-                  setNeedsEmailSetup(false);
-                  if (onOpenChange) onOpenChange(false);
-                }}
-                className="flex-1"
-              >
-                Cerrar
-              </Button>
-              <Button
-                onClick={() => window.open('https://emailjs.com', '_blank')}
-                className="flex-1 bg-blue-600 hover:bg-blue-700"
-              >
-                Ir a EmailJS
-              </Button>
-            </div>
-          </div>
-        </DialogContent>
-      </Dialog>
-    );
-  }
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
