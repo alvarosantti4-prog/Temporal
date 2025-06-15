@@ -6,7 +6,7 @@ const config: CapacitorConfig = {
   appName: 'Temporal',
   webDir: 'dist',
   server: {
-    url: 'https://bc4aaf5a-7b46-4e7d-9873-e639b8bc2192.lovableproject.com?forceHideBadge=true',
+    url: 'https://bc4aaf5a-7b46-4e7d-9873e639b8bc2192.lovableproject.com?forceHideBadge=true',
     cleartext: true
   },
   plugins: {
@@ -18,6 +18,10 @@ const config: CapacitorConfig = {
       showSpinner: false,
       splashFullScreen: true,
       splashImmersive: true
+    },
+    StatusBar: {
+      style: 'DEFAULT',
+      backgroundColor: '#6366f1'
     }
   }
 };
