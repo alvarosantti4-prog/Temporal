@@ -1,6 +1,8 @@
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { MapPin, Search, Star, Users } from "lucide-react";
+import { Progress } from "@/components/ui/progress";
+import { MapPin, Search, Star, Users, Zap } from "lucide-react";
 
 interface WelcomeSectionProps {
   onNavigate: (view: 'home' | 'search' | 'worker' | 'client') => void;
@@ -8,6 +10,12 @@ interface WelcomeSectionProps {
 }
 
 const WelcomeSection = ({ onNavigate, userConfig }: WelcomeSectionProps) => {
+  // Simulando trabajos completados (en producción vendría de una API/base de datos)
+  const completedJobs = 247;
+  const totalFreeJobs = 1000;
+  const remainingJobs = totalFreeJobs - completedJobs;
+  const progressPercentage = (completedJobs / totalFreeJobs) * 100;
+
   const getCurrencySymbol = () => {
     const symbols: any = {
       'PEN': 'S/',
@@ -20,10 +28,24 @@ const WelcomeSection = ({ onNavigate, userConfig }: WelcomeSectionProps) => {
     return symbols[userConfig?.currency] || '$';
   };
 
+  const getProgressColor = () => {
+    if (progressPercentage < 50) return "bg-green-500";
+    if (progressPercentage < 75) return "bg-yellow-500";
+    if (progressPercentage < 90) return "bg-orange-500";
+    return "bg-red-500";
+  };
+
+  const getProgressMessage = () => {
+    if (progressPercentage < 50) return "¡Muchos trabajos gratis disponibles!";
+    if (progressPercentage < 75) return "¡Aprovecha mientras quedan!";
+    if (progressPercentage < 90) return "¡Últimas oportunidades!";
+    return "¡Solo quedan pocos trabajos gratis!";
+  };
+
   return (
     <div className="container mx-auto px-4 py-8">
       {/* Header */}
-      <div className="text-center mb-12">
+      <div className="text-center mb-8">
         <h1 className="text-6xl font-temporal text-transparent bg-gradient-to-r from-blue-600 via-purple-600 to-blue-800 bg-clip-text mb-4 drop-shadow-sm">
           TEMPORAL
         </h1>
@@ -37,6 +59,50 @@ const WelcomeSection = ({ onNavigate, userConfig }: WelcomeSectionProps) => {
           </span>
         </div>
       </div>
+
+      {/* Contador de Trabajos Gratis */}
+      <Card className="max-w-2xl mx-auto mb-8 border-2 border-gradient-to-r from-green-200 to-blue-200 bg-gradient-to-r from-green-50 via-blue-50 to-purple-50">
+        <CardContent className="pt-6">
+          <div className="text-center space-y-4">
+            <div className="flex items-center justify-center gap-2">
+              <Zap className="w-6 h-6 text-yellow-500" />
+              <h2 className="text-2xl font-bold text-gray-900">¡Especial de Lanzamiento!</h2>
+              <Zap className="w-6 h-6 text-yellow-500" />
+            </div>
+            
+            <div className="space-y-2">
+              <p className="text-lg font-semibold text-gray-800">
+                Trabajos completamente GRATIS para toda la comunidad
+              </p>
+              <div className="flex items-center justify-center gap-4 text-sm text-gray-600">
+                <span>Completados: <strong className="text-blue-600">{completedJobs}</strong></span>
+                <span>•</span>
+                <span>Quedan: <strong className="text-green-600">{remainingJobs}</strong></span>
+                <span>•</span>
+                <span>Total: <strong>{totalFreeJobs}</strong></span>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Progress 
+                value={progressPercentage} 
+                className="w-full h-3"
+              />
+              <div className="flex justify-between text-xs text-gray-500">
+                <span>0</span>
+                <span className={`font-medium ${progressPercentage > 50 ? 'text-orange-600' : 'text-green-600'}`}>
+                  {getProgressMessage()}
+                </span>
+                <span>1000</span>
+              </div>
+            </div>
+
+            <div className="text-xs text-gray-600 bg-white/50 p-2 rounded">
+              💡 Los clientes nunca pagan comisión • Solo pagas directamente al trabajador
+            </div>
+          </div>
+        </CardContent>
+      </Card>
 
       {/* Main Action Cards */}
       <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-12">
