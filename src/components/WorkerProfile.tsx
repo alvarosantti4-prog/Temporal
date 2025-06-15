@@ -191,7 +191,7 @@ const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
 
           <Button 
             onClick={handleSubmit}
-            className="w-full bg-green-600 hover:bg-green-700 text-lg py-6"
+            className="w-full bg-cyan-600 hover:bg-cyan-700 text-lg py-6"
             disabled={!profileData.name || !profileData.specialty || !profileData.experience || !profileData.hourlyRate}
           >
             Crear Perfil de Especialista
