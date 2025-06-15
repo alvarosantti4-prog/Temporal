@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -21,7 +22,7 @@ interface WorkerProfileProps {
 const WorkerProfile = ({ onBack, onSwitchToClient, onViewJobs, userConfig }: WorkerProfileProps) => {
   const [profileData, setProfileData] = useState({
     name: '',
-    specialty: '',
+    specialties: [] as string[], // Cambiado de specialty a specialties (array)
     experience: '',
     description: '',
     hourlyRate: '',
@@ -33,6 +34,8 @@ const WorkerProfile = ({ onBack, onSwitchToClient, onViewJobs, userConfig }: Wor
   });
 
   const [newSkill, setNewSkill] = useState('');
+  const [newSpecialty, setNewSpecialty] = useState(''); // Para crear nuevas especialidades
+  const [showCustomSpecialty, setShowCustomSpecialty] = useState(false);
   const { latitude, longitude, error, loading, getCurrentLocation, hasLocation } = useGeolocation();
 
   const specialties = [
@@ -69,11 +72,15 @@ const WorkerProfile = ({ onBack, onSwitchToClient, onViewJobs, userConfig }: Wor
     "Traducción", "Interpretación", "Auditoría", "Análisis Financiero",
     "Capacitación Corporativa",
     
-    // Servicios de Emergencia
+    // Servicios de Emergencia y Seguridad
     "Emergencias Médicas", "Cerrajería 24/7", "Electricista de Emergencia",
-    "Veterinario de Urgencia", "Técnico de Sistemas",
+    "Veterinario de Urgencia", "Técnico de Sistemas", "Seguridad Personal",
+    "Vigilancia", "Seguridad de Eventos", "Guardaespaldas",
     
-    "Otro"
+    // Servicios Especializados
+    "Reparación de Electrodomésticos", "Instalación de Sistemas de Seguridad",
+    "Mantenimiento de Piscinas", "Control de Plagas", "Limpieza de Alfombras",
+    "Instalación de Pisos", "Reparación de Techos", "Pintura Artística"
   ];
 
   const handleInputChange = (field: string, value: string) => {
@@ -81,6 +88,30 @@ const WorkerProfile = ({ onBack, onSwitchToClient, onViewJobs, userConfig }: Wor
       ...prev,
       [field]: value
     }));
+  };
+
+  const addSpecialty = (specialty: string) => {
+    if (specialty && !profileData.specialties.includes(specialty)) {
+      setProfileData(prev => ({
+        ...prev,
+        specialties: [...prev.specialties, specialty]
+      }));
+    }
+  };
+
+  const removeSpecialty = (specialtyToRemove: string) => {
+    setProfileData(prev => ({
+      ...prev,
+      specialties: prev.specialties.filter(spec => spec !== specialtyToRemove)
+    }));
+  };
+
+  const addCustomSpecialty = () => {
+    if (newSpecialty.trim() && !profileData.specialties.includes(newSpecialty.trim())) {
+      addSpecialty(newSpecialty.trim());
+      setNewSpecialty('');
+      setShowCustomSpecialty(false);
+    }
   };
 
   const addSkill = () => {
@@ -132,8 +163,12 @@ const WorkerProfile = ({ onBack, onSwitchToClient, onViewJobs, userConfig }: Wor
         basicDesc: "Just the essentials to get started - you can complete more details later",
         fullName: "Full name",
         phone: "Phone",
-        mainSpecialty: "Your main specialty",
-        specialtyPlaceholder: "What are you an expert in?",
+        specialties: "Your specialties",
+        specialtiesDesc: "Select all services you can provide",
+        selectSpecialties: "Select your specialties",
+        customSpecialty: "Create custom specialty",
+        addCustom: "Add custom specialty",
+        customPlaceholder: "E.g., Home Security, Pet Training...",
         hourlyRate: `Hourly rate (${userConfig?.currency || 'USD'})`,
         rateNote: "This is your base rate. You can always negotiate with each client.",
         experience: "Your Experience",
@@ -146,7 +181,8 @@ const WorkerProfile = ({ onBack, onSwitchToClient, onViewJobs, userConfig }: Wor
         location: "Location",
         locationDesc: "We'll connect you with nearby clients",
         createProfile: "Create My Professional Profile",
-        requiredFields: "* Required fields. You can complete more information after creating your profile."
+        requiredFields: "* Required fields. You can complete more information after creating your profile.",
+        noSpecialtiesSelected: "You haven't selected any specialties yet"
       };
     } else {
       return {
@@ -158,8 +194,12 @@ const WorkerProfile = ({ onBack, onSwitchToClient, onViewJobs, userConfig }: Wor
         basicDesc: "Solo lo esencial para empezar - puedes completar más detalles después",
         fullName: "Nombre completo",
         phone: "Teléfono",
-        mainSpecialty: "Tu especialidad principal",
-        specialtyPlaceholder: "¿En qué eres experto?",
+        specialties: "Tus especialidades",
+        specialtiesDesc: "Selecciona todos los servicios que puedes ofrecer",
+        selectSpecialties: "Selecciona tus especialidades",
+        customSpecialty: "Crear especialidad personalizada",
+        addCustom: "Agregar especialidad personalizada",
+        customPlaceholder: "Ej: Seguridad del Hogar, Entrenamiento de Mascotas...",
         hourlyRate: `Tarifa por hora (${getCurrencySymbol()})`,
         rateNote: "Esta es tu tarifa base. Siempre puedes negociar con cada cliente.",
         experience: "Tu Experiencia",
@@ -172,52 +212,13 @@ const WorkerProfile = ({ onBack, onSwitchToClient, onViewJobs, userConfig }: Wor
         location: "Ubicación",
         locationDesc: "Te conectaremos con clientes cercanos",
         createProfile: "Crear Mi Perfil Profesional",
-        requiredFields: "* Campos obligatorios. Puedes completar más información después de crear tu perfil."
+        requiredFields: "* Campos obligatorios. Puedes completar más información después de crear tu perfil.",
+        noSpecialtiesSelected: "Aún no has seleccionado ninguna especialidad"
       };
     }
   };
 
   const text = getLanguageText();
-
-  const translations = {
-    title: "Perfil de Especialista",
-    subtitle: "Crea tu perfil profesional y comienza a recibir trabajos",
-    searchWork: "Buscar Trabajos",
-    switchToClient: "Cambiar a Cliente",
-    basicInfo: "Información Básica",
-    basicDesc: "Datos principales de tu perfil profesional",
-    fullName: "Nombre completo",
-    phone: "Teléfono",
-    mainSpecialty: "Especialidad principal",
-    specialtyPlaceholder: "Ej: Plomero, Electricista, Carpintero...",
-    hourlyRate: "Tarifa por hora",
-    shortDescription: "Descripción breve",
-    shortDescPlaceholder: "Describe tu experiencia en pocas palabras...",
-    location: "Mi ubicación",
-    locationDesc: "Permite que los clientes te encuentren más fácil",
-    currentLocation: "Mi ubicación actual",
-    locationDetected: "Ubicación detectada - los clientes podrán encontrarte",
-    locationPermission: "Permite ubicación para que los clientes te encuentren",
-    useLocation: "Usar mi ubicación",
-    updating: "Actualizando...",
-    update: "Actualizar",
-    locationError: "⚠️",
-    locationSuccess: "✅ Ubicación obtenida correctamente",
-    coordinates: "Coordenadas:",
-    verification: "Verificación de Identidad",
-    verificationDesc: "Aumenta tu credibilidad y accede a trabajos premium",
-    verifyIdentity: "Verificar Identidad",
-    verified: "✅ Verificado",
-    pending: "⏳ En proceso",
-    notVerified: "❌ No verificado",
-    verificationBenefits: "Beneficios de la verificación:",
-    accessPremium: "• Acceso a trabajos premium",
-    higherTrust: "• Mayor confianza de los clientes",
-    prioritySupport: "• Soporte prioritario",
-    premiumFeatures: "Funciones Premium",
-    saveProfile: "Guardar Perfil",
-    requiredFields: "Completa todos los campos requeridos"
-  };
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -295,21 +296,6 @@ const WorkerProfile = ({ onBack, onSwitchToClient, onViewJobs, userConfig }: Wor
               </div>
 
               <div>
-                <Label htmlFor="specialty">{text.mainSpecialty} *</Label>
-                <select
-                  id="specialty"
-                  value={profileData.specialty}
-                  onChange={(e) => handleInputChange('specialty', e.target.value)}
-                  className="mt-2 w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
-                >
-                  <option value="">{text.specialtyPlaceholder}</option>
-                  {specialties.map((spec, index) => (
-                    <option key={index} value={spec}>{spec}</option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
                 <Label htmlFor="hourlyRate">{text.hourlyRate} *</Label>
                 <Input
                   id="hourlyRate"
@@ -322,6 +308,112 @@ const WorkerProfile = ({ onBack, onSwitchToClient, onViewJobs, userConfig }: Wor
                   {text.rateNote}
                 </p>
               </div>
+            </CardContent>
+          </Card>
+
+          {/* Especialidades Múltiples */}
+          <Card className="border-purple-200">
+            <CardHeader>
+              <CardTitle className="text-purple-900 flex items-center gap-2">
+                <Briefcase className="w-5 h-5" />
+                {text.specialties} *
+              </CardTitle>
+              <CardDescription>
+                {text.specialtiesDesc}
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              {/* Especialidades Seleccionadas */}
+              {profileData.specialties.length > 0 && (
+                <div className="space-y-2">
+                  <Label>Especialidades seleccionadas:</Label>
+                  <div className="flex flex-wrap gap-2">
+                    {profileData.specialties.map((specialty, index) => (
+                      <Badge
+                        key={index}
+                        variant="secondary"
+                        className="bg-purple-100 text-purple-800 hover:bg-purple-200 cursor-pointer"
+                      >
+                        {specialty}
+                        <button
+                          onClick={() => removeSpecialty(specialty)}
+                          className="ml-2 hover:text-purple-600"
+                        >
+                          <X className="w-3 h-3" />
+                        </button>
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Selector de Especialidades */}
+              <div>
+                <Label htmlFor="specialties">{text.selectSpecialties}</Label>
+                <select
+                  id="specialties"
+                  onChange={(e) => {
+                    if (e.target.value) {
+                      addSpecialty(e.target.value);
+                      e.target.value = '';
+                    }
+                  }}
+                  className="mt-2 w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500"
+                >
+                  <option value="">Selecciona una especialidad...</option>
+                  {specialties.map((spec, index) => (
+                    <option key={index} value={spec} disabled={profileData.specialties.includes(spec)}>
+                      {spec} {profileData.specialties.includes(spec) ? '✓' : ''}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Crear Especialidad Personalizada */}
+              <div className="border-t pt-4">
+                <div className="flex items-center justify-between">
+                  <Label className="text-sm font-medium text-gray-700">
+                    ¿No encuentras tu especialidad?
+                  </Label>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setShowCustomSpecialty(!showCustomSpecialty)}
+                    className="text-purple-600 border-purple-300 hover:bg-purple-50"
+                  >
+                    <Plus className="w-4 h-4 mr-1" />
+                    {text.addCustom}
+                  </Button>
+                </div>
+
+                {showCustomSpecialty && (
+                  <div className="mt-3 flex gap-2">
+                    <Input
+                      placeholder={text.customPlaceholder}
+                      value={newSpecialty}
+                      onChange={(e) => setNewSpecialty(e.target.value)}
+                      onKeyPress={(e) => e.key === 'Enter' && addCustomSpecialty()}
+                      className="flex-1"
+                    />
+                    <Button
+                      type="button"
+                      onClick={addCustomSpecialty}
+                      className="bg-purple-600 hover:bg-purple-700"
+                    >
+                      <Plus className="w-4 h-4" />
+                    </Button>
+                  </div>
+                )}
+              </div>
+
+              {profileData.specialties.length === 0 && (
+                <div className="text-center py-8 text-gray-500 border-2 border-dashed border-gray-200 rounded-lg">
+                  <Briefcase className="w-12 h-12 mx-auto mb-3 text-gray-400" />
+                  <p>{text.noSpecialtiesSelected}</p>
+                  <p className="text-sm mt-1">Selecciona al menos una especialidad para continuar</p>
+                </div>
+              )}
             </CardContent>
           </Card>
 
@@ -374,10 +466,10 @@ const WorkerProfile = ({ onBack, onSwitchToClient, onViewJobs, userConfig }: Wor
                 <Label htmlFor="description">{text.aboutYou}</Label>
                 <Textarea
                   id="description"
-                  placeholder="Ej: Soy plomero con 3 años de experiencia. He trabajado en casas y oficinas. Me gusta resolver problemas y siempre llego puntual..."
+                  placeholder="Ej: Soy especialista en electricidad doméstica, carpintería y soldadura. Tengo 5 años de experiencia trabajando en casas y oficinas. Me especializo en instalaciones eléctricas seguras, muebles a medida y reparaciones con soldadura. Siempre llego puntual y trabajo con calidad..."
                   value={profileData.description}
                   onChange={(e) => handleInputChange('description', e.target.value)}
-                  className="mt-2 min-h-[100px]"
+                  className="mt-2 min-h-[120px]"
                 />
               </div>
 
@@ -386,7 +478,7 @@ const WorkerProfile = ({ onBack, onSwitchToClient, onViewJobs, userConfig }: Wor
                 <div className="mt-2 space-y-2">
                   <div className="flex gap-2">
                     <Input
-                      placeholder="Ej: Soldadura, Atención al cliente, Inglés..."
+                      placeholder="Ej: Manejo de herramientas especializadas, Atención al cliente, Inglés..."
                       value={newSkill}
                       onChange={(e) => setNewSkill(e.target.value)}
                       onKeyPress={(e) => e.key === 'Enter' && addSkill()}
@@ -509,7 +601,7 @@ const WorkerProfile = ({ onBack, onSwitchToClient, onViewJobs, userConfig }: Wor
           <Button 
             onClick={handleSubmit}
             className="w-full bg-green-600 hover:bg-green-700 text-lg py-6"
-            disabled={!profileData.name || !profileData.specialty || !profileData.hourlyRate || !profileData.phone}
+            disabled={!profileData.name || profileData.specialties.length === 0 || !profileData.hourlyRate || !profileData.phone}
           >
             {text.createProfile}
           </Button>
