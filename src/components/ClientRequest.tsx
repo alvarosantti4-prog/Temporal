@@ -4,7 +4,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowLeft, MapPin, Search, DollarSign, AlertTriangle, Mail, Bell, Info } from "lucide-react";
+import { ArrowLeft, MapPin, Search, DollarSign, AlertTriangle, Mail, Bell, Info, Locate } from "lucide-react";
+import { useGeolocation } from "@/hooks/useGeolocation";
 
 interface ClientRequestProps {
   onBack: () => void;
@@ -23,6 +24,8 @@ const ClientRequest = ({ onBack, userConfig }: ClientRequestProps) => {
     paymentMethod: 'cash',
     notifyUrgent: false
   });
+
+  const { latitude, longitude, error, loading, getCurrentLocation, hasLocation } = useGeolocation();
 
   const serviceTypes = [
     // Trabajos Manuales y Técnicos
@@ -182,6 +185,84 @@ const ClientRequest = ({ onBack, userConfig }: ClientRequestProps) => {
                   onChange={(e) => handleInputChange('description', e.target.value)}
                   className="mt-2 min-h-[120px]"
                 />
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Ubicación - Nueva sección */}
+          <Card>
+            <CardHeader>
+              <CardTitle>¿Dónde necesitas el servicio?</CardTitle>
+              <CardDescription>
+                Usaremos tu ubicación para encontrar especialistas cercanos
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              {/* Ubicación Actual */}
+              <div className="p-4 border rounded-lg bg-blue-50 border-blue-200">
+                <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center gap-3">
+                    <MapPin className="w-5 h-5 text-blue-600" />
+                    <div>
+                      <p className="font-medium text-gray-900">Mi ubicación actual</p>
+                      <p className="text-sm text-gray-600">
+                        {hasLocation 
+                          ? "Ubicación detectada - buscando especialistas cercanos" 
+                          : "Permite ubicación para encontrar especialistas cerca"
+                        }
+                      </p>
+                    </div>
+                  </div>
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      getCurrentLocation();
+                      if (hasLocation) {
+                        setRequestData(prev => ({
+                          ...prev,
+                          location: `Lat: ${latitude?.toFixed(6)}, Lng: ${longitude?.toFixed(6)}`
+                        }));
+                      }
+                    }}
+                    disabled={loading}
+                    className="flex items-center gap-2 border-blue-600 text-blue-600 hover:bg-blue-50"
+                  >
+                    <Locate className="w-4 h-4" />
+                    {loading ? "Ubicando..." : hasLocation ? "Actualizar" : "Usar mi ubicación"}
+                  </Button>
+                </div>
+                {error && (
+                  <div className="text-sm">
+                    <p className="text-red-600 flex items-center gap-2">
+                      <span>⚠️</span> {error}
+                    </p>
+                  </div>
+                )}
+                {hasLocation && (
+                  <div className="text-sm">
+                    <p className="text-green-600 flex items-center gap-2">
+                      <span>✅</span> Ubicación obtenida correctamente
+                    </p>
+                    <p className="text-xs text-green-600 mt-1">
+                      Los especialistas cercanos recibirán tu solicitud
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              {/* Dirección alternativa */}
+              <div>
+                <Label htmlFor="location">O especifica una dirección</Label>
+                <Input
+                  id="location"
+                  placeholder="Ej: Calle 123, Sector Centro, cerca del parque principal"
+                  value={requestData.location}
+                  onChange={(e) => handleInputChange('location', e.target.value)}
+                  className="mt-2"
+                />
+                <p className="text-sm text-gray-600 mt-1">
+                  Solo si necesitas el servicio en una ubicación diferente a donde estás
+                </p>
               </div>
             </CardContent>
           </Card>

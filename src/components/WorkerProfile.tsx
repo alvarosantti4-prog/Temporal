@@ -4,23 +4,18 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowLeft, Star, MapPin, Search, Plus, X, Locate, User } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { ArrowLeft, User, MapPin, Star, Shield, Crown, Briefcase, Camera, Phone, Mail, DollarSign, Clock, Award, CheckCircle, AlertCircle, Locate } from "lucide-react";
+import ProfilePhotoUpload from './ProfilePhotoUpload';
+import WorkPortfolio from './WorkPortfolio';
+import PremiumServices from './PremiumServices';
 import { useGeolocation } from "@/hooks/useGeolocation";
-import ProfilePhotoUpload from "@/components/ProfilePhotoUpload";
-import WorkPortfolio from "@/components/WorkPortfolio";
-import PremiumServices from "@/components/PremiumServices";
 
 interface WorkerProfileProps {
   onBack: () => void;
   onSwitchToClient: () => void;
-  onViewJobs?: () => void;
-  userConfig?: {
-    language: string;
-    country: string;
-    currency: string;
-    email: string;
-    phone: string;
-  };
+  onViewJobs: () => void;
+  userConfig: any;
 }
 
 const WorkerProfile = ({ onBack, onSwitchToClient, onViewJobs, userConfig }: WorkerProfileProps) => {
@@ -156,7 +151,7 @@ const WorkerProfile = ({ onBack, onSwitchToClient, onViewJobs, userConfig }: Wor
       return {
         title: "Crear Perfil Profesional",
         subtitle: "Comparte tu experiencia - cada detalle cuenta",
-        searchWork: "Buscar Trabajo",
+        searchWork: "Buscar Trabajos",
         basicInfo: "Información Básica",
         basicDesc: "Solo lo esencial para empezar - puedes completar más detalles después",
         fullName: "Nombre completo",
@@ -181,6 +176,45 @@ const WorkerProfile = ({ onBack, onSwitchToClient, onViewJobs, userConfig }: Wor
   };
 
   const text = getLanguageText();
+
+  const translations = {
+    title: "Perfil de Especialista",
+    subtitle: "Crea tu perfil profesional y comienza a recibir trabajos",
+    searchWork: "Buscar Trabajos",
+    basicInfo: "Información Básica",
+    basicDesc: "Datos principales de tu perfil profesional",
+    fullName: "Nombre completo",
+    phone: "Teléfono",
+    mainSpecialty: "Especialidad principal",
+    specialtyPlaceholder: "Ej: Plomero, Electricista, Carpintero...",
+    hourlyRate: "Tarifa por hora",
+    shortDescription: "Descripción breve",
+    shortDescPlaceholder: "Describe tu experiencia en pocas palabras...",
+    location: "Mi ubicación",
+    locationDesc: "Permite que los clientes te encuentren más fácil",
+    currentLocation: "Mi ubicación actual",
+    locationDetected: "Ubicación detectada - los clientes podrán encontrarte",
+    locationPermission: "Permite ubicación para que los clientes te encuentren",
+    useLocation: "Usar mi ubicación",
+    updating: "Actualizando...",
+    update: "Actualizar",
+    locationError: "⚠️",
+    locationSuccess: "✅ Ubicación obtenida correctamente",
+    coordinates: "Coordenadas:",
+    verification: "Verificación de Identidad",
+    verificationDesc: "Aumenta tu credibilidad y accede a trabajos premium",
+    verifyIdentity: "Verificar Identidad",
+    verified: "✅ Verificado",
+    pending: "⏳ En proceso",
+    notVerified: "❌ No verificado",
+    verificationBenefits: "Beneficios de la verificación:",
+    accessPremium: "• Acceso a trabajos premium",
+    higherTrust: "• Mayor confianza de los clientes",
+    prioritySupport: "• Soporte prioritario",
+    premiumFeatures: "Funciones Premium",
+    saveProfile: "Guardar Perfil",
+    requiredFields: "Completa todos los campos requeridos"
+  };
 
   return (
     <div className="container mx-auto px-4 py-8">
