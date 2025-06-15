@@ -4,7 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowLeft, MapPin, Search, DollarSign, AlertTriangle, Mail, Bell } from "lucide-react";
+import { ArrowLeft, MapPin, Search, DollarSign, AlertTriangle, Mail, Bell, Info } from "lucide-react";
 
 interface ClientRequestProps {
   onBack: () => void;
@@ -138,6 +138,20 @@ const ClientRequest = ({ onBack, userConfig }: ClientRequestProps) => {
         </div>
 
         <div className="space-y-6">
+          {/* Especial de Lanzamiento */}
+          <Card className="border-green-200 bg-gradient-to-r from-green-50 to-emerald-50">
+            <CardContent className="pt-6">
+              <div className="flex items-center gap-3 text-green-800">
+                <div className="text-2xl">🎉</div>
+                <div>
+                  <h3 className="font-bold text-lg">¡Especial de Lanzamiento!</h3>
+                  <p className="text-sm">Primeros 1000 trabajos completamente GRATIS para toda la comunidad</p>
+                  <p className="text-xs text-green-700 mt-1">Los clientes nunca pagan comisión • Solo pagas directamente al trabajador</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
           {/* Tipo de Servicio */}
           <Card>
             <CardHeader>
@@ -281,25 +295,35 @@ const ClientRequest = ({ onBack, userConfig }: ClientRequestProps) => {
             </CardContent>
           </Card>
 
-          {/* Método de Pago */}
+          {/* Método de Pago CORREGIDO */}
           <Card>
             <CardHeader>
               <CardTitle>Método de Pago</CardTitle>
               <CardDescription>
-                ¿Cómo prefieres pagar? (Comisión de Temporal: 5% del valor del servicio)
+                ¿Cómo prefieres pagar al trabajador? • Tú nunca pagas comisión extra
               </CardDescription>
             </CardHeader>
             <CardContent>
+              <div className="mb-4 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                <div className="flex items-start gap-2 text-blue-800">
+                  <Info className="w-4 h-4 mt-0.5 flex-shrink-0" />
+                  <div className="text-sm">
+                    <p className="font-medium">Como cliente, solo pagas el costo del servicio</p>
+                    <p>Los trabajadores manejan internamente su comisión con Temporal después del trabajo completado</p>
+                  </div>
+                </div>
+              </div>
+              
               <div>
-                <Label htmlFor="paymentMethod">Método de pago preferido</Label>
+                <Label htmlFor="paymentMethod">Método de pago al trabajador</Label>
                 <select
                   id="paymentMethod"
                   value={requestData.paymentMethod}
                   onChange={(e) => handleInputChange('paymentMethod', e.target.value)}
                   className="mt-2 w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
-                  <option value="cash">Efectivo (pago directo + comisión a Temporal)</option>
-                  <option value="transfer">Transferencia bancaria</option>
+                  <option value="cash">Efectivo (pago directo al trabajador)</option>
+                  <option value="transfer">Transferencia bancaria al trabajador</option>
                   <option value="card">Tarjeta de crédito/débito (a través de la app)</option>
                   <option value="temporal-escrow">Pago seguro con garantía Temporal</option>
                 </select>
@@ -307,7 +331,7 @@ const ClientRequest = ({ onBack, userConfig }: ClientRequestProps) => {
                   <div className="mt-2 p-3 bg-green-50 rounded-md">
                     <div className="flex items-center gap-2 text-green-700">
                       <DollarSign className="w-4 h-4" />
-                      <span className="text-sm">Pago seguro: El dinero se retiene hasta completar el trabajo. Garantía de satisfacción.</span>
+                      <span className="text-sm">Pago seguro: El dinero se retiene hasta completar el trabajo. Garantía de satisfacción 100%.</span>
                     </div>
                   </div>
                 )}
