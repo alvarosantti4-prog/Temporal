@@ -45,8 +45,8 @@ const WelcomeSection = ({ onNavigate }: WelcomeSectionProps) => {
 
         <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => onNavigate('worker')}>
           <CardHeader className="text-center">
-            <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Users className="w-8 h-8 text-green-600" />
+            <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Users className="w-8 h-8 text-blue-600" />
             </div>
             <CardTitle className="text-2xl">Soy Especialista</CardTitle>
             <CardDescription className="text-lg">
@@ -54,7 +54,7 @@ const WelcomeSection = ({ onNavigate }: WelcomeSectionProps) => {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Button className="w-full bg-green-600 hover:bg-green-700 text-lg py-6">
+            <Button className="w-full bg-blue-600 hover:bg-blue-700 text-lg py-6">
               Crear Perfil de Trabajador
             </Button>
           </CardContent>
@@ -77,8 +77,8 @@ const WelcomeSection = ({ onNavigate }: WelcomeSectionProps) => {
             </p>
           </div>
           <div className="text-center">
-            <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Star className="w-6 h-6 text-green-600" />
+            <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Star className="w-6 h-6 text-blue-600" />
             </div>
             <h3 className="text-xl font-semibold mb-2">Sistema de Calificaciones</h3>
             <p className="text-gray-600">
@@ -86,8 +86,8 @@ const WelcomeSection = ({ onNavigate }: WelcomeSectionProps) => {
             </p>
           </div>
           <div className="text-center">
-            <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Search className="w-6 h-6 text-purple-600" />
+            <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Search className="w-6 h-6 text-blue-600" />
             </div>
             <h3 className="text-xl font-semibold mb-2">Búsqueda Especializada</h3>
             <p className="text-gray-600">
