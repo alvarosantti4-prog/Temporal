@@ -61,7 +61,7 @@ const Index = () => {
         return (
           <WorkerProfile 
             onBack={() => setCurrentView('home')} 
-            onSwitchToClient={() => setCurrentView('search')}
+            onSwitchToClient={() => setCurrentView('client')}
             onViewJobs={() => setCurrentView('jobFeed')}
             userConfig={userConfig}
           />

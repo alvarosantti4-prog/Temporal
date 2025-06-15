@@ -271,10 +271,13 @@ const ClientRequest = ({ onBack, userConfig }: ClientRequestProps) => {
           <Card>
             <CardHeader>
               <CardTitle>Detalles del Trabajo</CardTitle>
+              <CardDescription>
+                Estos campos son opcionales, pero ayudan a encontrar el mejor profesional
+              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
-                <Label htmlFor="urgency">¿Qué tan urgente es? *</Label>
+                <Label htmlFor="urgency">¿Qué tan urgente es?</Label>
                 <select
                   id="urgency"
                   value={requestData.urgency}
@@ -322,7 +325,7 @@ const ClientRequest = ({ onBack, userConfig }: ClientRequestProps) => {
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
-                <Label htmlFor="email">Correo electrónico *</Label>
+                <Label htmlFor="email">Correo electrónico</Label>
                 <Input
                   id="email"
                   type="email"
@@ -334,23 +337,12 @@ const ClientRequest = ({ onBack, userConfig }: ClientRequestProps) => {
               </div>
 
               <div>
-                <Label htmlFor="contactInfo">Tu número de WhatsApp *</Label>
+                <Label htmlFor="contactInfo">Tu número de WhatsApp</Label>
                 <Input
                   id="contactInfo"
                   placeholder="Para coordinación directa"
                   value={requestData.contactInfo}
                   onChange={(e) => handleInputChange('contactInfo', e.target.value)}
-                  className="mt-2"
-                />
-              </div>
-
-              <div>
-                <Label htmlFor="location">Dirección o zona</Label>
-                <Input
-                  id="location"
-                  placeholder="Ej: Sector Centro, cerca del parque principal"
-                  value={requestData.location}
-                  onChange={(e) => handleInputChange('location', e.target.value)}
                   className="mt-2"
                 />
               </div>
@@ -362,7 +354,7 @@ const ClientRequest = ({ onBack, userConfig }: ClientRequestProps) => {
             </CardContent>
           </Card>
 
-          {/* Método de Pago CORREGIDO */}
+          {/* Método de Pago */}
           <Card>
             <CardHeader>
               <CardTitle>Método de Pago</CardTitle>
@@ -410,7 +402,7 @@ const ClientRequest = ({ onBack, userConfig }: ClientRequestProps) => {
           <Button 
             onClick={handleSubmit}
             className="w-full bg-blue-600 hover:bg-blue-700 text-lg py-6"
-            disabled={!requestData.serviceType || !requestData.description || !requestData.urgency || !requestData.contactInfo || !requestData.email}
+            disabled={!requestData.serviceType || !requestData.description}
           >
             <Search className="w-4 h-4 mr-2" />
             Buscar Profesionales Disponibles
@@ -418,6 +410,10 @@ const ClientRequest = ({ onBack, userConfig }: ClientRequestProps) => {
               <Bell className="w-4 h-4 ml-2 animate-pulse" />
             )}
           </Button>
+
+          <p className="text-center text-sm text-gray-600">
+            * Solo el tipo de servicio y la descripción son obligatorios. El resto de campos son opcionales pero ayudan a encontrar el mejor profesional.
+          </p>
         </div>
       </div>
     </div>
