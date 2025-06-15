@@ -1,8 +1,5 @@
 
 import { useState } from 'react';
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { MapPin, Search, Star, Users } from "lucide-react";
 import WelcomeSection from "@/components/WelcomeSection";
 import ServiceSearch from "@/components/ServiceSearch";
 import WorkerProfile from "@/components/WorkerProfile";
@@ -14,9 +11,19 @@ const Index = () => {
   const renderContent = () => {
     switch (currentView) {
       case 'search':
-        return <ServiceSearch onBack={() => setCurrentView('home')} />;
+        return (
+          <ServiceSearch 
+            onBack={() => setCurrentView('home')} 
+            onSwitchToWorker={() => setCurrentView('worker')}
+          />
+        );
       case 'worker':
-        return <WorkerProfile onBack={() => setCurrentView('home')} />;
+        return (
+          <WorkerProfile 
+            onBack={() => setCurrentView('home')} 
+            onSwitchToClient={() => setCurrentView('search')}
+          />
+        );
       case 'client':
         return <ClientRequest onBack={() => setCurrentView('home')} />;
       default:

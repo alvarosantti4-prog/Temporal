@@ -5,13 +5,14 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowLeft, Star, MapPin } from "lucide-react";
+import { ArrowLeft, Star, MapPin, Search } from "lucide-react";
 
 interface WorkerProfileProps {
   onBack: () => void;
+  onSwitchToClient: () => void;
 }
 
-const WorkerProfile = ({ onBack }: WorkerProfileProps) => {
+const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
   const [profileData, setProfileData] = useState({
     name: '',
     specialty: '',
@@ -24,7 +25,8 @@ const WorkerProfile = ({ onBack }: WorkerProfileProps) => {
   const specialties = [
     "Plomería", "Electricidad", "Carpintería", "Drywall", 
     "Pintura", "Soldadura", "Jardinería", "Limpieza",
-    "Albañilería", "Mecánica", "Refrigeración", "Otro"
+    "Albañilería", "Mecánica", "Refrigeración", "Marketing",
+    "Diseño Gráfico", "Recursos Humanos", "Contabilidad", "Otro"
   ];
 
   const handleInputChange = (field: string, value: string) => {
@@ -42,15 +44,25 @@ const WorkerProfile = ({ onBack }: WorkerProfileProps) => {
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="max-w-2xl mx-auto">
-        {/* Header */}
-        <div className="flex items-center gap-4 mb-8">
-          <Button variant="ghost" size="icon" onClick={onBack}>
-            <ArrowLeft className="w-5 h-5" />
-          </Button>
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">Crear Perfil de Especialista</h1>
-            <p className="text-gray-600">Comparte tu experiencia y encuentra trabajos cerca de ti</p>
+        {/* Header with role switch */}
+        <div className="flex items-center justify-between mb-8">
+          <div className="flex items-center gap-4">
+            <Button variant="ghost" size="icon" onClick={onBack}>
+              <ArrowLeft className="w-5 h-5" />
+            </Button>
+            <div>
+              <h1 className="text-3xl font-bold text-gray-900">Crear Perfil de Especialista</h1>
+              <p className="text-gray-600">Comparte tu experiencia y encuentra trabajos</p>
+            </div>
           </div>
+          <Button 
+            variant="outline" 
+            onClick={onSwitchToClient}
+            className="flex items-center gap-2"
+          >
+            <Search className="w-4 h-4" />
+            Buscar Trabajo
+          </Button>
         </div>
 
         <div className="space-y-6">
@@ -87,12 +99,11 @@ const WorkerProfile = ({ onBack }: WorkerProfileProps) => {
             </CardContent>
           </Card>
 
-          {/* Especialidad y Experiencia */}
           <Card>
             <CardHeader>
               <CardTitle>Tu Especialidad</CardTitle>
               <CardDescription>
-                Selecciona tu área de expertise principal
+                Describe tu experiencia - no necesitas certificados, tu trabajo habla por ti
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -126,7 +137,7 @@ const WorkerProfile = ({ onBack }: WorkerProfileProps) => {
                 <Label htmlFor="description">Describe tu experiencia</Label>
                 <Textarea
                   id="description"
-                  placeholder="Cuéntanos sobre tu experiencia, trabajos realizados, certificaciones..."
+                  placeholder="Cuéntanos sobre tu experiencia, trabajos realizados, proyectos destacados... No necesitas certificados, tu experiencia práctica es lo que cuenta."
                   value={profileData.description}
                   onChange={(e) => handleInputChange('description', e.target.value)}
                   className="mt-2 min-h-[120px]"
@@ -135,7 +146,6 @@ const WorkerProfile = ({ onBack }: WorkerProfileProps) => {
             </CardContent>
           </Card>
 
-          {/* Tarifas */}
           <Card>
             <CardHeader>
               <CardTitle>Tarifas</CardTitle>
@@ -160,7 +170,6 @@ const WorkerProfile = ({ onBack }: WorkerProfileProps) => {
             </CardContent>
           </Card>
 
-          {/* Ubicación */}
           <Card>
             <CardHeader>
               <CardTitle>Ubicación</CardTitle>
@@ -180,7 +189,6 @@ const WorkerProfile = ({ onBack }: WorkerProfileProps) => {
             </CardContent>
           </Card>
 
-          {/* Submit Button */}
           <Button 
             onClick={handleSubmit}
             className="w-full bg-green-600 hover:bg-green-700 text-lg py-6"
