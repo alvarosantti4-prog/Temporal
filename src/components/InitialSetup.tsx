@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Globe, MapPin, DollarSign, Mail } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Globe, MapPin, Mail, Phone } from "lucide-react";
 
 interface InitialSetupProps {
   onComplete: (config: UserConfig) => void;
@@ -81,17 +82,18 @@ const InitialSetup = ({ onComplete }: InitialSetupProps) => {
               <Globe className="w-4 h-4" />
               Idioma preferido
             </Label>
-            <select
-              value={config.language}
-              onChange={(e) => setConfig(prev => ({ ...prev, language: e.target.value }))}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-            >
-              {languages.map((lang) => (
-                <option key={lang.code} value={lang.code}>
-                  {lang.flag} {lang.name}
-                </option>
-              ))}
-            </select>
+            <Select value={config.language} onValueChange={(value) => setConfig(prev => ({ ...prev, language: value }))}>
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {languages.map((lang) => (
+                  <SelectItem key={lang.code} value={lang.code}>
+                    {lang.flag} {lang.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
 
           {/* País */}
@@ -100,17 +102,18 @@ const InitialSetup = ({ onComplete }: InitialSetupProps) => {
               <MapPin className="w-4 h-4" />
               País de residencia
             </Label>
-            <select
-              value={config.country}
-              onChange={(e) => handleCountryChange(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-            >
-              {countries.map((country) => (
-                <option key={country.code} value={country.code}>
-                  {country.name} ({country.symbol} {country.currency})
-                </option>
-              ))}
-            </select>
+            <Select value={config.country} onValueChange={handleCountryChange}>
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {countries.map((country) => (
+                  <SelectItem key={country.code} value={country.code}>
+                    {country.name} ({country.symbol} {country.currency})
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
 
           {/* Email */}
@@ -131,7 +134,7 @@ const InitialSetup = ({ onComplete }: InitialSetupProps) => {
           {/* Teléfono */}
           <div>
             <Label htmlFor="phone" className="flex items-center gap-2 mb-2">
-              <DollarSign className="w-4 h-4" />
+              <Phone className="w-4 h-4" />
               Número de WhatsApp
             </Label>
             <Input

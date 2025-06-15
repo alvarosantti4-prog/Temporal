@@ -1,4 +1,3 @@
-
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -11,7 +10,7 @@ interface WelcomeSectionProps {
 
 const WelcomeSection = ({ onNavigate, userConfig }: WelcomeSectionProps) => {
   // Simulando trabajos completados (en producción vendría de una API/base de datos)
-  const completedJobs = 247;
+  const completedJobs = 0; // Empezamos en 0 para el lanzamiento
   const totalFreeJobs = 1000;
   const remainingJobs = totalFreeJobs - completedJobs;
   const progressPercentage = (completedJobs / totalFreeJobs) * 100;
