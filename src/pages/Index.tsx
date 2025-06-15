@@ -3,8 +3,10 @@ import { useState, useEffect } from 'react';
 import WelcomeSection from "@/components/WelcomeSection";
 import ServiceSearch from "@/components/ServiceSearch";
 import WorkerProfile from "@/components/WorkerProfile";
+import ClientProfile from "@/components/ClientProfile";
 import ClientRequest from "@/components/ClientRequest";
 import SearchResults from "@/components/SearchResults";
+import JobFeed from "@/components/JobFeed";
 import InitialSetup from "@/components/InitialSetup";
 import FloatingFeedbackButton from "@/components/FloatingFeedbackButton";
 
@@ -17,7 +19,7 @@ interface UserConfig {
 }
 
 const Index = () => {
-  const [currentView, setCurrentView] = useState<'setup' | 'home' | 'search' | 'worker' | 'client' | 'results'>('setup');
+  const [currentView, setCurrentView] = useState<'setup' | 'home' | 'search' | 'worker' | 'client' | 'clientProfile' | 'results' | 'jobFeed'>('setup');
   const [searchQuery, setSearchQuery] = useState('');
   const [userConfig, setUserConfig] = useState<UserConfig | null>(null);
 
@@ -60,6 +62,14 @@ const Index = () => {
           <WorkerProfile 
             onBack={() => setCurrentView('home')} 
             onSwitchToClient={() => setCurrentView('search')}
+            onViewJobs={() => setCurrentView('jobFeed')}
+            userConfig={userConfig}
+          />
+        );
+      case 'clientProfile':
+        return (
+          <ClientProfile 
+            onBack={() => setCurrentView('home')} 
             userConfig={userConfig}
           />
         );
@@ -75,6 +85,13 @@ const Index = () => {
           <SearchResults 
             onBack={() => setCurrentView('client')} 
             searchQuery={searchQuery}
+            userConfig={userConfig}
+          />
+        );
+      case 'jobFeed':
+        return (
+          <JobFeed 
+            onBack={() => setCurrentView('worker')} 
             userConfig={userConfig}
           />
         );

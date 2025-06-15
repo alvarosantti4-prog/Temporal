@@ -4,7 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowLeft, Star, MapPin, Search, Plus, X, Locate } from "lucide-react";
+import { ArrowLeft, Star, MapPin, Search, Plus, X, Locate, User } from "lucide-react";
 import { useGeolocation } from "@/hooks/useGeolocation";
 import ProfilePhotoUpload from "@/components/ProfilePhotoUpload";
 import WorkPortfolio from "@/components/WorkPortfolio";
@@ -13,6 +13,7 @@ import PremiumServices from "@/components/PremiumServices";
 interface WorkerProfileProps {
   onBack: () => void;
   onSwitchToClient: () => void;
+  onViewJobs?: () => void;
   userConfig?: {
     language: string;
     country: string;
@@ -22,7 +23,7 @@ interface WorkerProfileProps {
   };
 }
 
-const WorkerProfile = ({ onBack, onSwitchToClient, userConfig }: WorkerProfileProps) => {
+const WorkerProfile = ({ onBack, onSwitchToClient, onViewJobs, userConfig }: WorkerProfileProps) => {
   const [profileData, setProfileData] = useState({
     name: '',
     specialty: '',
@@ -184,24 +185,36 @@ const WorkerProfile = ({ onBack, onSwitchToClient, userConfig }: WorkerProfilePr
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="max-w-2xl mx-auto">
+        {/* Header with role switch */}
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center gap-4">
             <Button variant="ghost" size="icon" onClick={onBack}>
               <ArrowLeft className="w-5 h-5" />
             </Button>
             <div>
-              <h1 className="text-3xl font-bold text-green-900">{text.title}</h1>
+              <h1 className="text-3xl font-bold text-green-800">{text.title}</h1>
               <p className="text-gray-600">{text.subtitle}</p>
             </div>
           </div>
-          <Button 
-            variant="outline" 
-            onClick={onSwitchToClient}
-            className="flex items-center gap-2 border-blue-600 text-blue-600 hover:bg-blue-50"
-          >
-            <Search className="w-4 h-4" />
-            {text.searchWork}
-          </Button>
+          <div className="flex gap-2">
+            {onViewJobs && (
+              <Button 
+                onClick={onViewJobs}
+                className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700"
+              >
+                <Search className="w-4 h-4" />
+                Ver Trabajos
+              </Button>
+            )}
+            <Button 
+              variant="outline" 
+              onClick={onSwitchToClient}
+              className="flex items-center gap-2 border-blue-600 text-blue-600 hover:bg-blue-50"
+            >
+              <User className="w-4 h-4" />
+              {text.switchToClient}
+            </Button>
+          </div>
         </div>
 
         <div className="space-y-6">
