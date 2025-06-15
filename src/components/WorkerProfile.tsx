@@ -9,16 +9,23 @@ import { ArrowLeft, Star, MapPin, Search, Plus, X } from "lucide-react";
 interface WorkerProfileProps {
   onBack: () => void;
   onSwitchToClient: () => void;
+  userConfig?: {
+    language: string;
+    country: string;
+    currency: string;
+    email: string;
+    phone: string;
+  };
 }
 
-const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
+const WorkerProfile = ({ onBack, onSwitchToClient, userConfig }: WorkerProfileProps) => {
   const [profileData, setProfileData] = useState({
     name: '',
     specialty: '',
     experience: '',
     description: '',
     hourlyRate: '',
-    phone: '',
+    phone: userConfig?.phone || '',
     skills: [] as string[],
     availability: 'flexible'
   });
@@ -95,6 +102,74 @@ const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
     // Aquí se implementaría el guardado del perfil
   };
 
+  const getCurrencySymbol = () => {
+    const symbols: any = {
+      'PEN': 'S/',
+      'USD': '$',
+      'EUR': '€',
+      'COP': '$',
+      'MXN': '$',
+      'ARS': '$'
+    };
+    return symbols[userConfig?.currency] || '$';
+  };
+
+  const getLanguageText = () => {
+    if (userConfig?.language === 'en') {
+      return {
+        title: "Create Professional Profile",
+        subtitle: "Share your experience - every detail counts",
+        searchWork: "Search Work",
+        basicInfo: "Basic Information",
+        basicDesc: "Just the essentials to get started - you can complete more details later",
+        fullName: "Full name",
+        phone: "Phone",
+        mainSpecialty: "Your main specialty",
+        specialtyPlaceholder: "What are you an expert in?",
+        hourlyRate: `Hourly rate (${userConfig?.currency || 'USD'})`,
+        rateNote: "This is your base rate. You can always negotiate with each client.",
+        experience: "Your Experience",
+        experienceDesc: "Complete only what you consider important. Your work will speak for you.",
+        yearsExp: "Years of experience",
+        aboutYou: "Tell us about yourself",
+        additionalSkills: "Additional skills",
+        availability: "Availability",
+        whenWork: "When can you work?",
+        location: "Location",
+        locationDesc: "We'll connect you with nearby clients",
+        createProfile: "Create My Professional Profile",
+        requiredFields: "* Required fields. You can complete more information after creating your profile."
+      };
+    } else {
+      return {
+        title: "Crear Perfil Profesional",
+        subtitle: "Comparte tu experiencia - cada detalle cuenta",
+        searchWork: "Buscar Trabajo",
+        basicInfo: "Información Básica",
+        basicDesc: "Solo lo esencial para empezar - puedes completar más detalles después",
+        fullName: "Nombre completo",
+        phone: "Teléfono",
+        mainSpecialty: "Tu especialidad principal",
+        specialtyPlaceholder: "¿En qué eres experto?",
+        hourlyRate: `Tarifa por hora (${getCurrencySymbol()})`,
+        rateNote: "Esta es tu tarifa base. Siempre puedes negociar con cada cliente.",
+        experience: "Tu Experiencia",
+        experienceDesc: "Completa solo lo que consideres importante. Tu trabajo hablará por ti.",
+        yearsExp: "Años de experiencia",
+        aboutYou: "Cuéntanos sobre ti",
+        additionalSkills: "Habilidades adicionales",
+        availability: "Disponibilidad",
+        whenWork: "¿Cuándo puedes trabajar?",
+        location: "Ubicación",
+        locationDesc: "Te conectaremos con clientes cercanos",
+        createProfile: "Crear Mi Perfil Profesional",
+        requiredFields: "* Campos obligatorios. Puedes completar más información después de crear tu perfil."
+      };
+    }
+  };
+
+  const text = getLanguageText();
+
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="max-w-2xl mx-auto">
@@ -104,8 +179,8 @@ const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
               <ArrowLeft className="w-5 h-5" />
             </Button>
             <div>
-              <h1 className="text-3xl font-bold text-green-900">Crear Perfil Profesional</h1>
-              <p className="text-gray-600">Comparte tu experiencia - cada detalle cuenta</p>
+              <h1 className="text-3xl font-bold text-green-900">{text.title}</h1>
+              <p className="text-gray-600">{text.subtitle}</p>
             </div>
           </div>
           <Button 
@@ -114,7 +189,7 @@ const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
             className="flex items-center gap-2 border-blue-600 text-blue-600 hover:bg-blue-50"
           >
             <Search className="w-4 h-4" />
-            Buscar Trabajo
+            {text.searchWork}
           </Button>
         </div>
 
@@ -122,17 +197,17 @@ const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
           {/* Información Básica */}
           <Card className="border-green-200">
             <CardHeader>
-              <CardTitle className="text-green-900">Información Básica</CardTitle>
+              <CardTitle className="text-green-900">{text.basicInfo}</CardTitle>
               <CardDescription>
-                Solo lo esencial para empezar - puedes completar más detalles después
+                {text.basicDesc}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
-                <Label htmlFor="name">Nombre completo *</Label>
+                <Label htmlFor="name">{text.fullName} *</Label>
                 <Input
                   id="name"
-                  placeholder="Tu nombre completo"
+                  placeholder={text.fullName}
                   value={profileData.name}
                   onChange={(e) => handleInputChange('name', e.target.value)}
                   className="mt-2"
@@ -140,10 +215,10 @@ const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
               </div>
 
               <div>
-                <Label htmlFor="phone">Teléfono *</Label>
+                <Label htmlFor="phone">{text.phone} *</Label>
                 <Input
                   id="phone"
-                  placeholder="Tu número de teléfono"
+                  placeholder={userConfig?.phone || text.phone}
                   value={profileData.phone}
                   onChange={(e) => handleInputChange('phone', e.target.value)}
                   className="mt-2"
@@ -151,14 +226,14 @@ const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
               </div>
 
               <div>
-                <Label htmlFor="specialty">Tu especialidad principal *</Label>
+                <Label htmlFor="specialty">{text.mainSpecialty} *</Label>
                 <select
                   id="specialty"
                   value={profileData.specialty}
                   onChange={(e) => handleInputChange('specialty', e.target.value)}
                   className="mt-2 w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
                 >
-                  <option value="">¿En qué eres experto?</option>
+                  <option value="">{text.specialtyPlaceholder}</option>
                   {specialties.map((spec, index) => (
                     <option key={index} value={spec}>{spec}</option>
                   ))}
@@ -166,32 +241,48 @@ const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
               </div>
 
               <div>
-                <Label htmlFor="hourlyRate">Tarifa por hora (USD) *</Label>
+                <Label htmlFor="hourlyRate">{text.hourlyRate} *</Label>
                 <Input
                   id="hourlyRate"
-                  placeholder="Ej: 25"
+                  placeholder="25"
                   value={profileData.hourlyRate}
                   onChange={(e) => handleInputChange('hourlyRate', e.target.value)}
                   className="mt-2"
                 />
                 <p className="text-sm text-gray-600 mt-1">
-                  Esta es tu tarifa base. Siempre puedes negociar con cada cliente.
+                  {text.rateNote}
                 </p>
               </div>
             </CardContent>
           </Card>
 
+          {/* Estrategia de Monetización - Solo para trabajadores */}
+          <Card className="border-amber-200 bg-amber-50">
+            <CardHeader>
+              <CardTitle className="text-amber-900 flex items-center gap-2">
+                <Star className="w-5 h-5" />
+                {userConfig?.language === 'en' ? 'Launch Special: First 1000 Jobs FREE!' : '¡Especial de Lanzamiento: Primeros 1000 Trabajos GRATIS!'}
+              </CardTitle>
+              <CardDescription className="text-amber-800">
+                {userConfig?.language === 'en' 
+                  ? 'After the promotion: Only 5% commission per completed job. Clients never pay extra - they only pay you directly for your service.'
+                  : 'Después de la promoción: Solo 5% de comisión por trabajo completado. Los clientes nunca pagan extra - solo te pagan directamente por tu servicio.'
+                }
+              </CardDescription>
+            </CardHeader>
+          </Card>
+
           {/* Experiencia (Opcional) */}
           <Card>
             <CardHeader>
-              <CardTitle>Tu Experiencia <span className="text-sm text-gray-500">(Opcional)</span></CardTitle>
+              <CardTitle>{text.experience} <span className="text-sm text-gray-500">(Opcional)</span></CardTitle>
               <CardDescription>
                 Completa solo lo que consideres importante. Tu trabajo hablará por ti.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
-                <Label htmlFor="experience">Años de experiencia</Label>
+                <Label htmlFor="experience">{text.yearsExp}</Label>
                 <Input
                   id="experience"
                   placeholder="Ej: 5 años, o 'Principiante pero motivado'"
@@ -202,7 +293,7 @@ const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
               </div>
 
               <div>
-                <Label htmlFor="description">Cuéntanos sobre ti</Label>
+                <Label htmlFor="description">{text.aboutYou}</Label>
                 <Textarea
                   id="description"
                   placeholder="Ej: Soy plomero con 3 años de experiencia. He trabajado en casas y oficinas. Me gusta resolver problemas y siempre llego puntual..."
@@ -214,7 +305,7 @@ const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
 
               {/* Habilidades adicionales */}
               <div>
-                <Label>Habilidades adicionales</Label>
+                <Label>{text.additionalSkills}</Label>
                 <div className="mt-2 space-y-2">
                   <div className="flex gap-2">
                     <Input
@@ -254,7 +345,7 @@ const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
             </CardHeader>
             <CardContent>
               <div>
-                <Label htmlFor="availability">¿Cuándo puedes trabajar?</Label>
+                <Label htmlFor="availability">{text.whenWork}?</Label>
                 <select
                   id="availability"
                   value={profileData.availability}
@@ -297,11 +388,11 @@ const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
             className="w-full bg-green-600 hover:bg-green-700 text-lg py-6"
             disabled={!profileData.name || !profileData.specialty || !profileData.hourlyRate || !profileData.phone}
           >
-            Crear Mi Perfil Profesional
+            {text.createProfile}
           </Button>
 
           <p className="text-center text-sm text-gray-600">
-            * Campos obligatorios. Puedes completar más información después de crear tu perfil.
+            {text.requiredFields}
           </p>
         </div>
       </div>

@@ -1,194 +1,188 @@
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Phone, MessageCircle, X, Shield, DollarSign, AlertTriangle } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Phone, MessageCircle, AlertTriangle, CheckCircle, Clock } from "lucide-react";
 
 interface ContactModalProps {
   isOpen: boolean;
   onClose: () => void;
-  worker: any;
-  userConfig: any;
+  worker: {
+    name: string;
+    phone: string;
+    specialty: string;
+  };
+  userConfig?: any;
 }
 
 const ContactModal = ({ isOpen, onClose, worker, userConfig }: ContactModalProps) => {
-  const [step, setStep] = useState(1);
-  const [agreementSigned, setAgreementSigned] = useState(false);
-  const [timeLeft, setTimeLeft] = useState(30);
+  const [hasAgreed, setHasAgreed] = useState(false);
+  const [showDirectContact, setShowDirectContact] = useState(false);
+  const [countdown, setCountdown] = useState(30);
 
-  useEffect(() => {
-    if (isOpen && step === 2) {
-      const timer = setInterval(() => {
-        setTimeLeft(prev => {
-          if (prev <= 1) {
-            clearInterval(timer);
-            return 0;
-          }
-          return prev - 1;
-        });
-      }, 1000);
-      return () => clearInterval(timer);
+  const getLanguageText = () => {
+    if (userConfig?.language === 'en') {
+      return {
+        directContact: 'Direct Contact',
+        beforeContact: 'Before contacting directly...',
+        fairUse: 'Fair Use Policy',
+        description: 'Direct contact is free, but we ask you to respect our platform:',
+        commission: '• Workers pay only 5% commission for jobs found through Temporal',
+        support: '• This helps us maintain the platform and provide support',
+        clients: '• Clients never pay extra fees - you only pay the worker directly',
+        promise: 'Do you agree to respect these terms?',
+        agree: 'I agree to the fair use terms',
+        contact: 'Contact',
+        call: 'Call',
+        whatsapp: 'WhatsApp',
+        accessing: 'Accessing contact information...',
+        specialLaunch: '🎉 Special Launch: First 1000 jobs FREE for workers!',
+        contactInfo: 'Contact Information'
+      };
+    } else {
+      return {
+        directContact: 'Contacto Directo',
+        beforeContact: 'Antes de contactar directamente...',
+        fairUse: 'Política de Uso Justo',
+        description: 'El contacto directo es gratuito, pero te pedimos respetar nuestra plataforma:',
+        commission: '• Los trabajadores pagan solo 5% de comisión por trabajos encontrados en Temporal',
+        support: '• Esto nos ayuda a mantener la plataforma y brindar soporte',
+        clients: '• Los clientes nunca pagan tarifas extra - solo pagas directamente al trabajador',
+        promise: '¿Aceptas respetar estos términos?',
+        agree: 'Acepto los términos de uso justo',
+        contact: 'Contactar',
+        call: 'Llamar',
+        whatsapp: 'WhatsApp',
+        accessing: 'Accediendo a información de contacto...',
+        specialLaunch: '🎉 Especial de Lanzamiento: ¡Primeros 1000 trabajos GRATIS para trabajadores!',
+        contactInfo: 'Información de Contacto'
+      };
     }
-  }, [isOpen, step]);
-
-  if (!isOpen) return null;
-
-  const getCurrencySymbol = () => {
-    const symbols: any = {
-      'PEN': 'S/',
-      'USD': '$',
-      'EUR': '€',
-      'COP': '$',
-      'MXN': '$',
-      'ARS': '$'
-    };
-    return symbols[userConfig?.currency] || '$';
   };
 
-  const handleContactAgreement = () => {
-    if (agreementSigned) {
-      setStep(2);
-    }
+  const text = getLanguageText();
+
+  const handleAgree = () => {
+    setHasAgreed(true);
+    // Simular delay de 30 segundos para evitar evasión
+    const timer = setInterval(() => {
+      setCountdown(prev => {
+        if (prev <= 1) {
+          clearInterval(timer);
+          setShowDirectContact(true);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
   };
 
-  const makePhoneCall = () => {
-    window.open(`tel:${worker.phone}`, '_blank');
-    // Registrar contacto para seguimiento anti-evasión
-    console.log('📞 Contacto telefónico registrado para seguimiento de comisión');
+  const handleCall = () => {
+    window.open(`tel:${worker.phone}`, '_self');
   };
 
-  const sendWhatsApp = () => {
-    const message = `Hola ${worker.name}, te contacto desde Temporal para el servicio de ${worker.specialty}. Mi código de solicitud es: #TMP${Date.now()}`;
-    window.open(`https://wa.me/${worker.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(message)}`, '_blank');
-    // Registrar contacto para seguimiento anti-evasión
-    console.log('📱 Contacto WhatsApp registrado para seguimiento de comisión');
+  const handleWhatsApp = () => {
+    const message = encodeURIComponent(
+      userConfig?.language === 'en' 
+        ? `Hi ${worker.name}, I found your ${worker.specialty} services on Temporal. I'd like to discuss a job opportunity.`
+        : `Hola ${worker.name}, encontré tus servicios de ${worker.specialty} en Temporal. Me gustaría conversar sobre un trabajo.`
+    );
+    window.open(`https://wa.me/${worker.phone.replace(/[^0-9]/g, '')}?text=${message}`, '_blank');
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-      <div className="bg-white rounded-lg max-w-md w-full max-h-[90vh] overflow-y-auto">
-        <Card className="border-0">
-          <CardHeader className="flex flex-row items-center justify-between">
-            <div>
-              <CardTitle className="flex items-center gap-2">
-                <Shield className="w-5 h-5 text-blue-600" />
-                Contacto Directo
+    <Dialog open={isOpen} onOpenChange={onClose}>
+      <DialogContent className="max-w-md">
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2">
+            <Phone className="w-5 h-5" />
+            {text.directContact}
+          </DialogTitle>
+          <DialogDescription>
+            {text.beforeContact}
+          </DialogDescription>
+        </DialogHeader>
+
+        {!hasAgreed ? (
+          <Card className="border-blue-200">
+            <CardHeader>
+              <CardTitle className="text-blue-900 text-lg flex items-center gap-2">
+                <CheckCircle className="w-5 h-5" />
+                {text.fairUse}
               </CardTitle>
               <CardDescription>
-                Conecta directamente con {worker.name}
+                {text.description}
               </CardDescription>
-            </div>
-            <Button variant="ghost" size="icon" onClick={onClose}>
-              <X className="w-4 h-4" />
-            </Button>
-          </CardHeader>
-          
-          <CardContent className="space-y-6">
-            {step === 1 && (
-              <>
-                {/* Acuerdo de comisión */}
-                <div className="bg-yellow-50 p-4 rounded-lg border border-yellow-200">
-                  <div className="flex items-start gap-3">
-                    <AlertTriangle className="w-5 h-5 text-yellow-600 mt-0.5" />
-                    <div className="space-y-2">
-                      <h3 className="font-semibold text-yellow-800">Acuerdo de Comisión Temporal</h3>
-                      <p className="text-sm text-yellow-700">
-                        Al contactar directamente a este profesional, acepto pagar una comisión del 5% del valor total del servicio a Temporal, independientemente de cómo se realice el pago final.
-                      </p>
-                      <div className="bg-white p-3 rounded border border-yellow-300">
-                        <p className="text-xs text-gray-600">
-                          <strong>Detalles del servicio:</strong><br/>
-                          • Profesional: {worker.name}<br/>
-                          • Servicio: {worker.specialty}<br/>
-                          • Tarifa estimada: {getCurrencySymbol()}{worker.hourlyRate}/hora<br/>
-                          • Comisión Temporal: {getCurrencySymbol()}{Math.round(worker.hourlyRate * 0.05 * 100) / 100} por hora
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-2 mt-3">
-                        <input
-                          type="checkbox"
-                          id="agreement"
-                          checked={agreementSigned}
-                          onChange={(e) => setAgreementSigned(e.target.checked)}
-                          className="w-4 h-4"
-                        />
-                        <label htmlFor="agreement" className="text-sm text-yellow-800">
-                          Acepto los términos y condiciones de comisión
-                        </label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="bg-green-50 p-4 rounded-lg border border-green-200">
+                <p className="text-green-800 font-medium text-sm">
+                  {text.specialLaunch}
+                </p>
+              </div>
+              
+              <div className="space-y-2 text-sm text-gray-700">
+                <p>{text.commission}</p>
+                <p>{text.support}</p>
+                <p>{text.clients}</p>
+              </div>
+              
+              <div className="pt-4 border-t">
+                <p className="text-sm font-medium text-gray-900 mb-3">
+                  {text.promise}
+                </p>
                 <Button 
-                  onClick={handleContactAgreement}
+                  onClick={handleAgree}
                   className="w-full bg-blue-600 hover:bg-blue-700"
-                  disabled={!agreementSigned}
                 >
-                  Continuar con el Contacto
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  {text.agree}
                 </Button>
-              </>
-            )}
-
-            {step === 2 && (
-              <>
-                <div className="text-center space-y-4">
-                  <div className="bg-green-50 p-4 rounded-lg">
-                    <h3 className="font-semibold text-green-800 mb-2">¡Acuerdo Registrado!</h3>
-                    <p className="text-sm text-green-700">
-                      El contacto quedará registrado en nuestro sistema para garantizar el cumplimiento de la comisión.
-                    </p>
-                  </div>
-
-                  {timeLeft > 0 && (
-                    <div className="bg-blue-50 p-3 rounded-lg">
-                      <p className="text-sm text-blue-700">
-                        Los botones de contacto se habilitarán en: <strong>{timeLeft}s</strong>
-                      </p>
-                      <div className="w-full bg-blue-200 rounded-full h-2 mt-2">
-                        <div 
-                          className="bg-blue-600 h-2 rounded-full transition-all duration-1000"
-                          style={{ width: `${((30 - timeLeft) / 30) * 100}%` }}
-                        ></div>
-                      </div>
-                    </div>
-                  )}
-
-                  <div className="space-y-3">
-                    <Button 
-                      onClick={makePhoneCall}
-                      className="w-full bg-green-600 hover:bg-green-700"
-                      disabled={timeLeft > 0}
-                    >
-                      <Phone className="w-4 h-4 mr-2" />
-                      Llamar a {worker.name}
-                    </Button>
-                    
-                    <Button 
-                      onClick={sendWhatsApp}
-                      className="w-full bg-green-500 hover:bg-green-600"
-                      disabled={timeLeft > 0}
-                    >
-                      <MessageCircle className="w-4 h-4 mr-2" />
-                      Enviar WhatsApp
-                    </Button>
-                  </div>
-
-                  <div className="text-xs text-gray-500 mt-4">
-                    <p>
-                      Código de seguimiento: #TMP{Date.now()}<br/>
-                      Este código identifica tu solicitud para efectos de comisión.
-                    </p>
-                  </div>
-                </div>
-              </>
-            )}
-          </CardContent>
-        </Card>
-      </div>
-    </div>
+              </div>
+            </CardContent>
+          </Card>
+        ) : !showDirectContact ? (
+          <Card className="border-amber-200">
+            <CardContent className="pt-6 text-center">
+              <Clock className="w-12 h-12 mx-auto text-amber-600 mb-4" />
+              <p className="text-amber-800 mb-2">{text.accessing}</p>
+              <div className="text-2xl font-bold text-amber-900">{countdown}s</div>
+            </CardContent>
+          </Card>
+        ) : (
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-green-900">{text.contactInfo}</CardTitle>
+              <CardDescription>
+                {worker.name} - {worker.specialty}
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <div className="flex gap-3">
+                <Button 
+                  onClick={handleCall}
+                  className="flex-1 bg-green-600 hover:bg-green-700"
+                >
+                  <Phone className="w-4 h-4 mr-2" />
+                  {text.call}
+                </Button>
+                <Button 
+                  onClick={handleWhatsApp}
+                  className="flex-1 bg-green-500 hover:bg-green-600"
+                >
+                  <MessageCircle className="w-4 h-4 mr-2" />
+                  {text.whatsapp}
+                </Button>
+              </div>
+              <p className="text-center text-sm text-gray-600">
+                {worker.phone}
+              </p>
+            </CardContent>
+          </Card>
+        )}
+      </DialogContent>
+    </Dialog>
   );
 };
 
