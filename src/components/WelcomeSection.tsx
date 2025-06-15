@@ -1,0 +1,123 @@
+
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { MapPin, Search, Star, Users } from "lucide-react";
+
+interface WelcomeSectionProps {
+  onNavigate: (view: 'home' | 'search' | 'worker' | 'client') => void;
+}
+
+const WelcomeSection = ({ onNavigate }: WelcomeSectionProps) => {
+  return (
+    <div className="container mx-auto px-4 py-8">
+      {/* Header */}
+      <div className="text-center mb-12">
+        <h1 className="text-5xl font-bold text-gray-900 mb-4">
+          Temporal
+        </h1>
+        <p className="text-xl text-gray-600 mb-8">
+          Conectamos trabajadores especializados con clientes que necesitan servicios temporales
+        </p>
+        <div className="flex items-center justify-center gap-2 text-blue-600">
+          <MapPin className="w-5 h-5" />
+          <span className="text-sm">Encuentra profesionales cerca de ti</span>
+        </div>
+      </div>
+
+      {/* Main Action Cards */}
+      <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-12">
+        <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => onNavigate('client')}>
+          <CardHeader className="text-center">
+            <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Search className="w-8 h-8 text-blue-600" />
+            </div>
+            <CardTitle className="text-2xl">Necesito un Servicio</CardTitle>
+            <CardDescription className="text-lg">
+              ¿Tienes un problema en casa? Encuentra el especialista perfecto cerca de ti
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button className="w-full bg-blue-600 hover:bg-blue-700 text-lg py-6">
+              Buscar Especialista
+            </Button>
+          </CardContent>
+        </Card>
+
+        <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => onNavigate('worker')}>
+          <CardHeader className="text-center">
+            <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Users className="w-8 h-8 text-green-600" />
+            </div>
+            <CardTitle className="text-2xl">Soy Especialista</CardTitle>
+            <CardDescription className="text-lg">
+              Ofrece tus servicios profesionales y encuentra trabajos cerca de ti
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button className="w-full bg-green-600 hover:bg-green-700 text-lg py-6">
+              Crear Perfil de Trabajador
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Features Section */}
+      <div className="max-w-6xl mx-auto">
+        <h2 className="text-3xl font-bold text-center mb-8 text-gray-900">
+          ¿Cómo funciona Temporal?
+        </h2>
+        <div className="grid md:grid-cols-3 gap-8">
+          <div className="text-center">
+            <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <MapPin className="w-6 h-6 text-blue-600" />
+            </div>
+            <h3 className="text-xl font-semibold mb-2">Ubicación Inteligente</h3>
+            <p className="text-gray-600">
+              Encuentra profesionales cerca de tu ubicación usando tecnología GPS
+            </p>
+          </div>
+          <div className="text-center">
+            <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Star className="w-6 h-6 text-green-600" />
+            </div>
+            <h3 className="text-xl font-semibold mb-2">Sistema de Calificaciones</h3>
+            <p className="text-gray-600">
+              Los mejores trabajadores aparecen primero gracias a las reseñas de clientes
+            </p>
+          </div>
+          <div className="text-center">
+            <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Search className="w-6 h-6 text-purple-600" />
+            </div>
+            <h3 className="text-xl font-semibold mb-2">Búsqueda Especializada</h3>
+            <p className="text-gray-600">
+              Encuentra exactamente el tipo de profesional que necesitas
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Categories Preview */}
+      <div className="mt-16 max-w-4xl mx-auto">
+        <h3 className="text-2xl font-bold text-center mb-8 text-gray-900">
+          Especialidades Disponibles
+        </h3>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {[
+            "Plomería", "Electricidad", "Carpintería", "Drywall",
+            "Pintura", "Jardinería", "Limpieza", "Soldadura"
+          ].map((category, index) => (
+            <div
+              key={index}
+              className="bg-white rounded-lg p-4 text-center shadow-sm hover:shadow-md transition-shadow"
+            >
+              <span className="text-sm font-medium text-gray-700">{category}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default WelcomeSection;
