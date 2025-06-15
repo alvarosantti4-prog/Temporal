@@ -12,15 +12,15 @@ const WelcomeSection = ({ onNavigate }: WelcomeSectionProps) => {
     <div className="container mx-auto px-4 py-8">
       {/* Header */}
       <div className="text-center mb-12">
-        <h1 className="text-5xl font-bold text-gray-900 mb-4">
-          Temporal
+        <h1 className="text-6xl font-temporal text-transparent bg-gradient-to-r from-blue-600 via-purple-600 to-blue-800 bg-clip-text mb-4 drop-shadow-sm">
+          TEMPORAL
         </h1>
-        <p className="text-xl text-gray-600 mb-8">
+        <p className="text-xl text-gray-600 mb-8 font-medium">
           Conectamos trabajadores especializados con clientes que necesitan servicios temporales
         </p>
         <div className="flex items-center justify-center gap-2 text-blue-600">
           <MapPin className="w-5 h-5" />
-          <span className="text-sm">Encuentra profesionales cerca de ti</span>
+          <span className="text-sm font-medium">Encuentra profesionales cerca de ti</span>
         </div>
       </div>
 
