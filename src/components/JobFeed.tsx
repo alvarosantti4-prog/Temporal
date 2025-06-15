@@ -1,7 +1,8 @@
+
 import { useState, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowLeft, MapPin, RefreshCw, Filter, Star, DollarSign } from "lucide-react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { ArrowLeft, MapPin, RefreshCw, Filter, Star, DollarSign, CheckCircle } from "lucide-react";
 import JobCard from './JobCard';
 import JobDetailsModal from './JobDetailsModal';
 import { useGeolocation } from "@/hooks/useGeolocation";
@@ -235,7 +236,13 @@ const JobFeed = ({ onBack, userConfig }: JobFeedProps) => {
         )}
 
         {/* Job Details Modal */}
-        <JobDetailsModal isOpen={isModalOpen} onClose={closeModal} job={selectedJob} currency={userConfig?.currency || 'USD'} />
+        {selectedJob && (
+          <JobDetailsModal 
+            job={selectedJob} 
+            onClose={closeModal} 
+            userConfig={userConfig}
+          />
+        )}
       </div>
     </div>
   );

@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, User, MapPin, Star, Shield, Crown, Briefcase, Camera, Phone, Mail, DollarSign, Clock, Award, CheckCircle, AlertCircle, Locate } from "lucide-react";
+import { ArrowLeft, User, MapPin, Star, Shield, Crown, Briefcase, Camera, Phone, Mail, DollarSign, Clock, Award, CheckCircle, AlertCircle, Locate, Search, Plus, X } from "lucide-react";
 import ProfilePhotoUpload from './ProfilePhotoUpload';
 import WorkPortfolio from './WorkPortfolio';
 import PremiumServices from './PremiumServices';
@@ -127,6 +127,7 @@ const WorkerProfile = ({ onBack, onSwitchToClient, onViewJobs, userConfig }: Wor
         title: "Create Professional Profile",
         subtitle: "Share your experience - every detail counts",
         searchWork: "Search Work",
+        switchToClient: "Switch to Client",
         basicInfo: "Basic Information",
         basicDesc: "Just the essentials to get started - you can complete more details later",
         fullName: "Full name",
@@ -152,6 +153,7 @@ const WorkerProfile = ({ onBack, onSwitchToClient, onViewJobs, userConfig }: Wor
         title: "Crear Perfil Profesional",
         subtitle: "Comparte tu experiencia - cada detalle cuenta",
         searchWork: "Buscar Trabajos",
+        switchToClient: "Cambiar a Cliente",
         basicInfo: "Información Básica",
         basicDesc: "Solo lo esencial para empezar - puedes completar más detalles después",
         fullName: "Nombre completo",
@@ -181,6 +183,7 @@ const WorkerProfile = ({ onBack, onSwitchToClient, onViewJobs, userConfig }: Wor
     title: "Perfil de Especialista",
     subtitle: "Crea tu perfil profesional y comienza a recibir trabajos",
     searchWork: "Buscar Trabajos",
+    switchToClient: "Cambiar a Cliente",
     basicInfo: "Información Básica",
     basicDesc: "Datos principales de tu perfil profesional",
     fullName: "Nombre completo",
@@ -237,7 +240,7 @@ const WorkerProfile = ({ onBack, onSwitchToClient, onViewJobs, userConfig }: Wor
                 className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700"
               >
                 <Search className="w-4 h-4" />
-                Ver Trabajos
+                {text.searchWork}
               </Button>
             )}
             <Button 
