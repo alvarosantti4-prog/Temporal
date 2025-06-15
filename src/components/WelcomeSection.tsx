@@ -18,7 +18,7 @@ const WelcomeSection = ({ onNavigate }: WelcomeSectionProps) => {
         <p className="text-xl text-gray-600 mb-8">
           Conectamos trabajadores especializados con clientes que necesitan servicios temporales
         </p>
-        <div className="flex items-center justify-center gap-2 text-cyan-600">
+        <div className="flex items-center justify-center gap-2 text-blue-600">
           <MapPin className="w-5 h-5" />
           <span className="text-sm">Encuentra profesionales cerca de ti</span>
         </div>
@@ -28,8 +28,8 @@ const WelcomeSection = ({ onNavigate }: WelcomeSectionProps) => {
       <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-12">
         <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => onNavigate('client')}>
           <CardHeader className="text-center">
-            <div className="w-16 h-16 bg-cyan-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Search className="w-8 h-8 text-cyan-600" />
+            <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Search className="w-8 h-8 text-blue-600" />
             </div>
             <CardTitle className="text-2xl">Necesito un Servicio</CardTitle>
             <CardDescription className="text-lg">
@@ -37,7 +37,7 @@ const WelcomeSection = ({ onNavigate }: WelcomeSectionProps) => {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Button className="w-full bg-cyan-600 hover:bg-cyan-700 text-lg py-6">
+            <Button className="w-full bg-blue-600 hover:bg-blue-700 text-lg py-6">
               Buscar Especialista
             </Button>
           </CardContent>
@@ -45,8 +45,8 @@ const WelcomeSection = ({ onNavigate }: WelcomeSectionProps) => {
 
         <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => onNavigate('worker')}>
           <CardHeader className="text-center">
-            <div className="w-16 h-16 bg-cyan-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Users className="w-8 h-8 text-cyan-600" />
+            <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Users className="w-8 h-8 text-blue-600" />
             </div>
             <CardTitle className="text-2xl">Soy Especialista</CardTitle>
             <CardDescription className="text-lg">
@@ -54,7 +54,7 @@ const WelcomeSection = ({ onNavigate }: WelcomeSectionProps) => {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Button className="w-full bg-cyan-600 hover:bg-cyan-700 text-lg py-6">
+            <Button className="w-full bg-blue-600 hover:bg-blue-700 text-lg py-6">
               Crear Perfil de Trabajador
             </Button>
           </CardContent>
@@ -68,8 +68,8 @@ const WelcomeSection = ({ onNavigate }: WelcomeSectionProps) => {
         </h2>
         <div className="grid md:grid-cols-3 gap-8">
           <div className="text-center">
-            <div className="w-12 h-12 bg-cyan-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <MapPin className="w-6 h-6 text-cyan-600" />
+            <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <MapPin className="w-6 h-6 text-blue-600" />
             </div>
             <h3 className="text-xl font-semibold mb-2">Ubicación Inteligente</h3>
             <p className="text-gray-600">
@@ -77,8 +77,8 @@ const WelcomeSection = ({ onNavigate }: WelcomeSectionProps) => {
             </p>
           </div>
           <div className="text-center">
-            <div className="w-12 h-12 bg-cyan-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Star className="w-6 h-6 text-cyan-600" />
+            <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Star className="w-6 h-6 text-blue-600" />
             </div>
             <h3 className="text-xl font-semibold mb-2">Sistema de Calificaciones</h3>
             <p className="text-gray-600">
@@ -86,8 +86,8 @@ const WelcomeSection = ({ onNavigate }: WelcomeSectionProps) => {
             </p>
           </div>
           <div className="text-center">
-            <div className="w-12 h-12 bg-cyan-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Search className="w-6 h-6 text-cyan-600" />
+            <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Search className="w-6 h-6 text-blue-600" />
             </div>
             <h3 className="text-xl font-semibold mb-2">Búsqueda Especializada</h3>
             <p className="text-gray-600">

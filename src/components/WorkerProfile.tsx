@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -191,7 +190,7 @@ const WorkerProfile = ({ onBack, onSwitchToClient }: WorkerProfileProps) => {
 
           <Button 
             onClick={handleSubmit}
-            className="w-full bg-cyan-600 hover:bg-cyan-700 text-lg py-6"
+            className="w-full bg-blue-600 hover:bg-blue-700 text-lg py-6"
             disabled={!profileData.name || !profileData.specialty || !profileData.experience || !profileData.hourlyRate}
           >
             Crear Perfil de Especialista
