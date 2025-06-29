@@ -38,6 +38,10 @@ const UserProfile = ({ onBack, userConfig }: UserProfileProps) => {
     }
   });
 
+  useEffect(() => {
+    console.log("UserProfile useEffect triggered. Current profileData:", profileData);
+  }, [profileData]);
+
   const { latitude, longitude, error, loading, getCurrentLocation, hasLocation } = useGeolocation();
 
   const handleInputChange = (field: string, value: string) => {
