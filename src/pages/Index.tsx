@@ -8,8 +8,13 @@ import ClientRequest from "@/components/ClientRequest";
 import SearchResults from "@/components/SearchResults";
 import JobFeed from "@/components/JobFeed";
 import InitialSetup from "@/components/InitialSetup";
-import FloatingFeedbackButton from "@/components/FloatingFeedbackButton";
 import Header from "@/components/Header";
+import FeedbackModal from "@/components/FeedbackModal";
+import History from "./History";
+import Notifications from "./Notifications";
+import Security from "./Security";
+import Settings from "./Settings";
+import Help from "./Help";
 
 interface UserConfig {
   language: string;
@@ -19,13 +24,16 @@ interface UserConfig {
   phone: string;
 }
 
+// Definir todos los tipos de vistas posibles
+type View = 'setup' | 'home' | 'search' | 'worker' | 'client' | 'clientProfile' | 'results' | 'jobFeed' | 'history' | 'notifications' | 'security' | 'settings' | 'help';
+
 const Index = () => {
-  const [currentView, setCurrentView] = useState<'setup' | 'home' | 'search' | 'worker' | 'client' | 'clientProfile' | 'results' | 'jobFeed'>('setup');
+  const [currentView, setCurrentView] = useState<View>('setup');
   const [searchQuery, setSearchQuery] = useState('');
   const [userConfig, setUserConfig] = useState<UserConfig | null>(null);
+  const [isSupportModalOpen, setIsSupportModalOpen] = useState(false);
 
   useEffect(() => {
-    // Verificar si ya hay configuración guardada
     const savedConfig = localStorage.getItem('temporal_user_config');
     if (savedConfig) {
       const config = JSON.parse(savedConfig);
@@ -51,51 +59,27 @@ const Index = () => {
   const renderContent = () => {
     switch (currentView) {
       case 'search':
-        return (
-          <ServiceSearch 
-            onBack={() => setCurrentView('home')} 
-            onSwitchToWorker={() => setCurrentView('worker')}
-            onSearchResults={handleSearchResults}
-          />
-        );
+        return <ServiceSearch onBack={() => setCurrentView('home')} onSwitchToWorker={() => setCurrentView('worker')} onSearchResults={handleSearchResults} />;
       case 'worker':
-        return (
-          <WorkerProfile 
-            onBack={() => setCurrentView('home')} 
-            onSwitchToClient={() => setCurrentView('client')}
-            onViewJobs={() => setCurrentView('jobFeed')}
-            userConfig={userConfig}
-          />
-        );
+        return <WorkerProfile onBack={() => setCurrentView('home')} onSwitchToClient={() => setCurrentView('client')} onViewJobs={() => setCurrentView('jobFeed')} userConfig={userConfig} />;
       case 'clientProfile':
-        return (
-          <ClientProfile 
-            onBack={() => setCurrentView('home')} 
-            userConfig={userConfig}
-          />
-        );
+        return <ClientProfile onBack={() => setCurrentView('home')} userConfig={userConfig} />;
       case 'client':
-        return (
-          <ClientRequest 
-            onBack={() => setCurrentView('home')} 
-            userConfig={userConfig}
-          />
-        );
+        return <ClientRequest onBack={() => setCurrentView('home')} userConfig={userConfig} />;
       case 'results':
-        return (
-          <SearchResults 
-            onBack={() => setCurrentView('client')} 
-            searchQuery={searchQuery}
-            userConfig={userConfig}
-          />
-        );
+        return <SearchResults onBack={() => setCurrentView('client')} searchQuery={searchQuery} userConfig={userConfig} />;
       case 'jobFeed':
-        return (
-          <JobFeed 
-            onBack={() => setCurrentView('worker')} 
-            userConfig={userConfig}
-          />
-        );
+        return <JobFeed onBack={() => setCurrentView('worker')} userConfig={userConfig} />;
+      case 'history':
+        return <History onBack={() => setCurrentView('home')} />;
+      case 'notifications':
+        return <Notifications onBack={() => setCurrentView('home')} />;
+      case 'security':
+        return <Security onBack={() => setCurrentView('home')} />;
+      case 'settings':
+        return <Settings onBack={() => setCurrentView('home')} />;
+      case 'help':
+        return <Help onBack={() => setCurrentView('home')} />;
       default:
         return <WelcomeSection onNavigate={setCurrentView} userConfig={userConfig} />;
     }
@@ -103,13 +87,12 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-50 via-blue-50 to-indigo-100">
-      <Header />
+      <Header onNavigate={setCurrentView} onOpenSupport={() => setIsSupportModalOpen(true)} />
       <main className="p-4">
         {renderContent()}
       </main>
       
-      {/* Botón de feedback flotante - solo se muestra después del setup */}
-      <FloatingFeedbackButton />
+      <FeedbackModal isOpen={isSupportModalOpen} onOpenChange={setIsSupportModalOpen} />
     </div>
   );
 };
