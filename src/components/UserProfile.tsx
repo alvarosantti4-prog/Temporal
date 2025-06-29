@@ -1,12 +1,13 @@
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ArrowLeft, User, MapPin, Locate } from "lucide-react";
-import { useGeolocation } from "@/hooks/useGeolocation";
+import { ArrowLeft, User, MapPin, Locate, Save } from "lucide-react";
+import { useGeolocation } from "@/hooks/use/useGeolocation"; // Asegúrate de que la ruta sea correcta
 import ProfilePhotoUpload from "@/components/ProfilePhotoUpload";
+import { useToast } from "@/hooks/use-toast";
 
 interface UserProfileProps {
   onBack: () => void;
@@ -21,11 +22,20 @@ interface UserProfileProps {
 }
 
 const UserProfile = ({ onBack, userConfig }: UserProfileProps) => {
-  const [profileData, setProfileData] = useState({
-    name: userConfig?.name || '',
-    phone: userConfig?.phone || '',
-    preferredContact: 'whatsapp',
-    profilePhoto: null as string | null
+  const { toast } = useToast();
+
+  const [profileData, setProfileData] = useState(() => {
+    const savedProfile = localStorage.getItem('temporal_user_profile');
+    if (savedProfile) {
+      return JSON.parse(savedProfile);
+    } else {
+      return {
+        name: userConfig?.name || '',
+        phone: userConfig?.phone || '',
+        preferredContact: 'whatsapp',
+        profilePhoto: null as string | null
+      };
+    }
   });
 
   const { latitude, longitude, error, loading, getCurrentLocation, hasLocation } = useGeolocation();
@@ -35,6 +45,28 @@ const UserProfile = ({ onBack, userConfig }: UserProfileProps) => {
       ...prev,
       [field]: value
     }));
+  };
+
+  const handleSave = () => {
+    try {
+      const completeProfile = {
+        ...profileData,
+        location: hasLocation ? { latitude, longitude } : null,
+        userType: 'client' // Asumiendo que este perfil es para un cliente
+      };
+      localStorage.setItem('temporal_user_profile', JSON.stringify(completeProfile));
+      toast({
+        title: "Perfil guardado",
+        description: "Tu información de perfil ha sido actualizada.",
+      });
+    } catch (e) {
+      console.error("Error al guardar el perfil:", e);
+      toast({
+        title: "Error al guardar",
+        description: "No se pudo guardar tu perfil. Inténtalo de nuevo.",
+        variant: "destructive",
+      });
+    }
   };
 
   const getLanguageText = () => {
@@ -48,6 +80,7 @@ const UserProfile = ({ onBack, userConfig }: UserProfileProps) => {
         preferredContact: "Preferred contact method",
         location: "Your Location",
         locationDesc: "This helps us find specialists near you",
+        saveChanges: "Save Changes"
       };
     } else {
       return {
@@ -59,6 +92,7 @@ const UserProfile = ({ onBack, userConfig }: UserProfileProps) => {
         preferredContact: "Método de contacto preferido",
         location: "Tu Ubicación",
         locationDesc: "Esto nos ayuda a encontrar especialistas cerca de ti",
+        saveChanges: "Guardar Cambios"
       };
     }
   };
@@ -197,6 +231,14 @@ const UserProfile = ({ onBack, userConfig }: UserProfileProps) => {
               )}
             </CardContent>
           </Card>
+
+          <Button 
+            onClick={handleSave}
+            className="w-full bg-blue-600 hover:bg-blue-700 text-lg py-6 flex items-center justify-center gap-2"
+          >
+            <Save className="w-5 h-5" />
+            {text.saveChanges}
+          </Button>
         </div>
       </div>
     </div>
