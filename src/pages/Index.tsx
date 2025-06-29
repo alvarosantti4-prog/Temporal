@@ -58,6 +58,7 @@ const Index = () => {
   }
 
   const renderContent = () => {
+    console.log("Current view to render:", currentView);
     switch (currentView) {
       case 'search':
         return <ServiceSearch onBack={() => setCurrentView('home')} onSwitchToWorker={() => setCurrentView('worker')} onSearchResults={handleSearchResults} />;
