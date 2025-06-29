@@ -9,6 +9,7 @@ import SearchResults from "@/components/SearchResults";
 import JobFeed from "@/components/JobFeed";
 import InitialSetup from "@/components/InitialSetup";
 import FloatingFeedbackButton from "@/components/FloatingFeedbackButton";
+import Header from "@/components/Header";
 
 interface UserConfig {
   language: string;
@@ -102,7 +103,10 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-50 via-blue-50 to-indigo-100">
-      {renderContent()}
+      <Header />
+      <main className="p-4">
+        {renderContent()}
+      </main>
       
       {/* Botón de feedback flotante - solo se muestra después del setup */}
       <FloatingFeedbackButton />
