@@ -63,7 +63,7 @@ const Index = () => {
       case 'worker':
         return <WorkerProfile onBack={() => setCurrentView('home')} onSwitchToClient={() => setCurrentView('client')} onViewJobs={() => setCurrentView('jobFeed')} userConfig={userConfig} />;
       case 'clientProfile':
-        return <ClientProfile onBack={() => setCurrentView('home')} userConfig={userConfig} />;
+        return <UserProfile onBack={() => setCurrentView('home')} userConfig={userConfig} />;
       case 'client':
         return <ClientRequest onBack={() => setCurrentView('home')} userConfig={userConfig} />;
       case 'results':

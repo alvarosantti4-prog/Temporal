@@ -8,7 +8,7 @@ import { ArrowLeft, User, MapPin, Locate } from "lucide-react";
 import { useGeolocation } from "@/hooks/useGeolocation";
 import ProfilePhotoUpload from "@/components/ProfilePhotoUpload";
 
-interface ClientProfileProps {
+interface UserProfileProps {
   onBack: () => void;
   userConfig?: {
     language: string;
@@ -19,7 +19,7 @@ interface ClientProfileProps {
   };
 }
 
-const ClientProfile = ({ onBack, userConfig }: ClientProfileProps) => {
+const UserProfile = ({ onBack, userConfig }: UserProfileProps) => {
   const [profileData, setProfileData] = useState({
     name: '',
     phone: userConfig?.phone || '',
@@ -36,40 +36,28 @@ const ClientProfile = ({ onBack, userConfig }: ClientProfileProps) => {
     }));
   };
 
-  const handleSubmit = () => {
-    const completeProfile = {
-      ...profileData,
-      location: hasLocation ? { latitude, longitude } : null,
-      userType: 'client'
-    };
-    console.log('Perfil de cliente creado:', completeProfile);
-    // Aquí se implementaría el guardado del perfil
-  };
-
   const getLanguageText = () => {
     if (userConfig?.language === 'en') {
       return {
-        title: "Create Client Profile",
-        subtitle: "Help specialists recognize you and provide better service",
+        title: "My Profile",
+        subtitle: "Manage your personal information and preferences",
         basicInfo: "Basic Information",
         fullName: "Full name",
         phone: "Phone number",
         preferredContact: "Preferred contact method",
         location: "Your Location",
         locationDesc: "This helps us find specialists near you",
-        createProfile: "Create My Profile"
       };
     } else {
       return {
-        title: "Crear Perfil de Cliente",
-        subtitle: "Ayuda a los especialistas a reconocerte y brindarte mejor servicio",
+        title: "Mi Perfil",
+        subtitle: "Gestiona tu información personal y preferencias",
         basicInfo: "Información Básica",
         fullName: "Nombre completo",
         phone: "Número de teléfono",
         preferredContact: "Método de contacto preferido",
         location: "Tu Ubicación",
         locationDesc: "Esto nos ayuda a encontrar especialistas cerca de ti",
-        createProfile: "Crear Mi Perfil"
       };
     }
   };
@@ -208,18 +196,10 @@ const ClientProfile = ({ onBack, userConfig }: ClientProfileProps) => {
               )}
             </CardContent>
           </Card>
-
-          <Button 
-            onClick={handleSubmit}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-lg py-6"
-            disabled={!profileData.name || !profileData.phone}
-          >
-            {text.createProfile}
-          </Button>
         </div>
       </div>
     </div>
   );
 };
 
-export default ClientProfile;
+export default UserProfile;
