@@ -22,6 +22,7 @@ interface UserConfig {
   currency: string;
   email: string;
   phone: string;
+  name: string;
 }
 
 // Definir todos los tipos de vistas posibles
@@ -87,7 +88,7 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-50 via-blue-50 to-indigo-100">
-      <Header onNavigate={setCurrentView} onOpenSupport={() => setIsSupportModalOpen(true)} />
+      <Header onNavigate={setCurrentView} onOpenSupport={() => setIsSupportModalOpen(true)} userName={userConfig?.name || "Usuario"} />
       <main className="p-4">
         {renderContent()}
       </main>

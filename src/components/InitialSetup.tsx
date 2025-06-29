@@ -149,7 +149,7 @@ const InitialSetup = ({ onComplete }: InitialSetupProps) => {
           <Button 
             onClick={handleComplete}
             className="w-full bg-blue-600 hover:bg-blue-700"
-            disabled={!config.email || !config.phone || !config.country}
+            disabled={!config.email || !config.phone || !config.country || !config.name}
           >
             Comenzar a usar Temporal
           </Button>

@@ -16,12 +16,13 @@ interface UserProfileProps {
     currency: string;
     email: string;
     phone: string;
+    name: string;
   };
 }
 
 const UserProfile = ({ onBack, userConfig }: UserProfileProps) => {
   const [profileData, setProfileData] = useState({
-    name: '',
+    name: userConfig?.name || '',
     phone: userConfig?.phone || '',
     preferredContact: 'whatsapp',
     profilePhoto: null as string | null

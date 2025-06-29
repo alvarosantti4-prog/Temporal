@@ -28,12 +28,11 @@ const ProfileDropdown = ({ onNavigate, onOpenSupport }: ProfileDropdownProps) =>
         </Avatar>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56" align="end">
-        <DropdownMenuLabel>Mi Cuenta</DropdownMenuLabel>
-        <DropdownMenuSeparator />
         <DropdownMenuItem onClick={() => onNavigate('clientProfile')}>
           <User className="mr-2 h-4 w-4" />
-          <span>Perfil</span>
+          <span>Mi Cuenta</span>
         </DropdownMenuItem>
+        <DropdownMenuSeparator />
         <DropdownMenuItem onClick={() => onNavigate('history')}>
           <BookText className="mr-2 h-4 w-4" />
           <span>Historial de solicitudes</span>
