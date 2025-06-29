@@ -116,9 +116,13 @@ const Settings = ({ onBack }: SettingsProps) => {
             </CardHeader>
             <CardContent>
               <p className="text-sm text-gray-600">Versión: 1.0.0</p>
-              <p className="text-sm text-gray-600 font-bold text-center w-full">Desarrollada por Monsant</p>
-              <Button variant="link" className="p-0 h-auto">Términos de Servicio</Button>
-              <Button variant="link" className="p-0 h-auto ml-4">Política de Privacidad</Button>
+              <div className="flex justify-end mt-4">
+                <p className="text-sm text-gray-600 font-bold text-right">Desarrollada por MONSANT</p>
+              </div>
+              <div className="flex justify-start mt-4">
+                <Button variant="link" className="p-0 h-auto">Términos de Servicio</Button>
+                <Button variant="link" className="p-0 h-auto ml-4">Política de Privacidad</Button>
+              </div>
             </CardContent>
           </Card>
         </div>

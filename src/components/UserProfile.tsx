@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ArrowLeft, User, MapPin, Locate, Save } from "lucide-react";
-import { useGeolocation } from "@/hooks/use/useGeolocation"; // Asegúrate de que la ruta sea correcta
+import { useGeolocation } from "@/hooks/useGeolocation";
 import ProfilePhotoUpload from "@/components/ProfilePhotoUpload";
 import { useToast } from "@/hooks/use-toast";
 
