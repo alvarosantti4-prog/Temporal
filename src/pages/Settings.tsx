@@ -5,12 +5,21 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ArrowLeft, Globe, Palette, Bell, Lock, Info } from "lucide-react";
+import { useTheme } from "@/components/theme-provider";
+import { useTranslation } from "react-i18next";
 
 interface SettingsProps {
   onBack: () => void;
 }
 
 const Settings = ({ onBack }: SettingsProps) => {
+  const { theme, setTheme } = useTheme();
+  const { t, i18n } = useTranslation();
+
+  const changeLanguage = (lng: string) => {
+    i18n.changeLanguage(lng);
+  };
+
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="max-w-2xl mx-auto">
@@ -19,27 +28,27 @@ const Settings = ({ onBack }: SettingsProps) => {
             <ArrowLeft className="w-5 h-5" />
           </Button>
           <div>
-            <h1 className="text-3xl font-bold text-blue-900">Configuración</h1>
-            <p className="text-gray-600">Ajusta las preferencias de tu cuenta y de la aplicación.</p>
+            <h1 className="text-3xl font-bold">{t('settings.title')}</h1>
+            <p className="text-muted-foreground">{t('settings.subtitle')}</p>
           </div>
         </div>
 
         <div className="space-y-6">
           {/* Preferencias Generales */}
-          <Card className="border-blue-200">
+          <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Globe className="w-5 h-5 text-blue-600" />
-                Generales
+                <Globe className="w-5 h-5" />
+                {t('settings.general')}
               </CardTitle>
-              <CardDescription>Configura el idioma y el tema de la aplicación.</CardDescription>
+              <CardDescription>{t('settings.general_desc')}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-center justify-between">
-                <Label htmlFor="language">Idioma</Label>
-                <Select defaultValue="es">
+                <Label htmlFor="language">{t('settings.language')}</Label>
+                <Select value={i18n.language} onValueChange={changeLanguage}>
                   <SelectTrigger className="w-[180px]">
-                    <SelectValue placeholder="Selecciona un idioma" />
+                    <SelectValue placeholder="Select a language" />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="es">Español</SelectItem>
@@ -48,15 +57,15 @@ const Settings = ({ onBack }: SettingsProps) => {
                 </Select>
               </div>
               <div className="flex items-center justify-between">
-                <Label htmlFor="theme">Tema</Label>
-                <Select defaultValue="system">
+                <Label htmlFor="theme">{t('settings.theme')}</Label>
+                <Select value={theme} onValueChange={setTheme}>
                   <SelectTrigger className="w-[180px]">
-                    <SelectValue placeholder="Selecciona un tema" />
+                    <SelectValue placeholder="Select a theme" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="light">Claro</SelectItem>
-                    <SelectItem value="dark">Oscuro</SelectItem>
-                    <SelectItem value="system">Sistema</SelectItem>
+                    <SelectItem value="light">{t('settings.theme_light')}</SelectItem>
+                    <SelectItem value="dark">{t('settings.theme_dark')}</SelectItem>
+                    <SelectItem value="system">{t('settings.theme_system')}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -64,64 +73,64 @@ const Settings = ({ onBack }: SettingsProps) => {
           </Card>
 
           {/* Notificaciones */}
-          <Card className="border-blue-200">
+          <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Bell className="w-5 h-5 text-blue-600" />
-                Notificaciones
+                <Bell className="w-5 h-5" />
+                {t('settings.notifications')}
               </CardTitle>
-              <CardDescription>Controla cómo y cuándo recibes notificaciones.</CardDescription>
+              <CardDescription>{t('settings.notifications_desc')}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-center justify-between">
-                <Label htmlFor="push-notifications">Notificaciones Push</Label>
+                <Label htmlFor="push-notifications">{t('settings.push_notifications')}</Label>
                 <Switch id="push-notifications" defaultChecked />
               </div>
               <div className="flex items-center justify-between">
-                <Label htmlFor="email-notifications">Notificaciones por Email</Label>
+                <Label htmlFor="email-notifications">{t('settings.email_notifications')}</Label>
                 <Switch id="email-notifications" />
               </div>
             </CardContent>
           </Card>
 
           {/* Privacidad */}
-          <Card className="border-blue-200">
+          <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Lock className="w-5 h-5 text-blue-600" />
-                Privacidad
+                <Lock className="w-5 h-5" />
+                {t('settings.privacy')}
               </CardTitle>
-              <CardDescription>Gestiona tus ajustes de privacidad.</CardDescription>
+              <CardDescription>{t('settings.privacy_desc')}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-center justify-between">
-                <Label htmlFor="data-sharing">Compartir datos de uso</Label>
+                <Label htmlFor="data-sharing">{t('settings.data_sharing')}</Label>
                 <Switch id="data-sharing" />
               </div>
               <div className="flex items-center justify-between">
-                <Label htmlFor="personalize-ads">Anuncios personalizados</Label>
+                <Label htmlFor="personalize-ads">{t('settings.personalize_ads')}</Label>
                 <Switch id="personalize-ads" />
               </div>
             </CardContent>
           </Card>
 
           {/* Acerca de */}
-          <Card className="border-blue-200">
+          <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Info className="w-5 h-5 text-blue-600" />
-                Acerca de
+                <Info className="w-5 h-5" />
+                {t('settings.about')}
               </CardTitle>
-              <CardDescription>Información sobre la aplicación y licencias.</CardDescription>
+              <CardDescription>{t('settings.about_desc')}</CardDescription>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-gray-600">Versión: 1.0.0</p>
+              <p className="text-sm">{t('settings.version')}</p>
               <div className="flex justify-end mt-4">
-                <p className="text-sm text-gray-600 font-bold text-right">Desarrollada por MONSANT</p>
+                <p className="text-sm font-bold text-right">{t('settings.developed_by')}</p>
               </div>
               <div className="flex justify-start mt-4">
-                <Button variant="link" className="p-0 h-auto">Términos de Servicio</Button>
-                <Button variant="link" className="p-0 h-auto ml-4">Política de Privacidad</Button>
+                <Button variant="link" className="p-0 h-auto">{t('settings.terms')}</Button>
+                <Button variant="link" className="p-0 h-auto ml-4">{t('settings.privacy_policy')}</Button>
               </div>
             </CardContent>
           </Card>

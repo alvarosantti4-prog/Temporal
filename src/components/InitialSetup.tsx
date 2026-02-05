@@ -1,122 +1,159 @@
 
 import { useState } from 'react';
+import emailjs from '@emailjs/browser';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Globe, MapPin, Mail, Phone } from "lucide-react";
+import { User, Briefcase, Mail, Phone, Users } from "lucide-react";
 
 interface InitialSetupProps {
   onComplete: (config: UserConfig) => void;
 }
 
 interface UserConfig {
-  language: string;
-  country: string;
-  currency: string;
+  name: string;
+  lastName: string;
+  gender: string;
+  role: 'client' | 'worker';
   email: string;
   phone: string;
+  language?: string;
+  country?: string;
+  currency?: string;
 }
 
 const InitialSetup = ({ onComplete }: InitialSetupProps) => {
   const [config, setConfig] = useState<UserConfig>({
+    name: '',
+    lastName: '',
+    gender: '',
+    role: 'client',
+    email: '',
+    phone: '',
     language: 'es',
     country: 'PE',
-    currency: 'PEN',
-    email: '',
-    phone: ''
+    currency: 'PEN'
   });
 
-  const languages = [
-    { code: 'es', name: 'Español', flag: '🇪🇸' },
-    { code: 'en', name: 'English', flag: '🇺🇸' },
-    { code: 'pt', name: 'Português', flag: '🇧🇷' },
-    { code: 'fr', name: 'Français', flag: '🇫🇷' }
-  ];
+  const sendConfirmationEmail = () => {
+    // --- IMPORTANTE: Reemplaza estos valores con tus credenciales de EmailJS ---
+    const serviceID = 'YOUR_SERVICE_ID';
+    const templateID = 'YOUR_TEMPLATE_ID';
+    const publicKey = 'YOUR_PUBLIC_KEY';
+    // --------------------------------------------------------------------
 
-  const countries = [
-    { code: 'PE', name: 'Perú', currency: 'PEN', symbol: 'S/' },
-    { code: 'CO', name: 'Colombia', currency: 'COP', symbol: '$' },
-    { code: 'MX', name: 'México', currency: 'MXN', symbol: '$' },
-    { code: 'AR', name: 'Argentina', currency: 'ARS', symbol: '$' },
-    { code: 'US', name: 'Estados Unidos', currency: 'USD', symbol: '$' },
-    { code: 'ES', name: 'España', currency: 'EUR', symbol: '€' }
-  ];
+    const templateParams = {
+      to_name: config.name,
+      to_email: config.email,
+    };
 
-  const handleCountryChange = (countryCode: string) => {
-    const country = countries.find(c => c.code === countryCode);
-    if (country) {
-      setConfig(prev => ({
-        ...prev,
-        country: countryCode,
-        currency: country.currency
-      }));
-    }
+    emailjs.send(serviceID, templateID, templateParams, publicKey)
+      .then((response) => {
+        console.log('Correo de confirmación enviado!', response.status, response.text);
+      })
+      .catch((error) => {
+        console.error('Error al enviar el correo:', error);
+      });
   };
 
   const handleComplete = () => {
-    if (config.email && config.phone && config.country) {
-      // Guardar configuración en localStorage
+    if (config.email && config.phone && config.name && config.lastName && config.gender && config.role) {
       localStorage.setItem('temporal_user_config', JSON.stringify(config));
+      sendConfirmationEmail(); // Llama a la función de envío de correo
       onComplete(config);
     }
   };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-50 via-blue-50 to-indigo-100 flex items-center justify-center p-4">
-      <Card className="w-full max-w-md">
+      <Card className="w-full max-w-lg">
         <CardHeader className="text-center">
           <CardTitle className="text-3xl font-temporal text-transparent bg-gradient-to-r from-blue-600 via-purple-600 to-blue-800 bg-clip-text">
-            TEMPORAL
+            Bienvenido a TEMPORAL
           </CardTitle>
           <CardDescription>
-            Configura tu experiencia para comenzar
+            Crea tu cuenta para empezar a conectar
           </CardDescription>
         </CardHeader>
         
         <CardContent className="space-y-6">
-          {/* Idioma */}
           <div>
             <Label className="flex items-center gap-2 mb-2">
-              <Globe className="w-4 h-4" />
-              Idioma preferido
+              <Users className="w-4 h-4" />
+              ¿Qué rol tendrás en la aplicación?
             </Label>
-            <Select value={config.language} onValueChange={(value) => setConfig(prev => ({ ...prev, language: value }))}>
+            <RadioGroup
+              defaultValue="client"
+              className="grid grid-cols-2 gap-4"
+              onValueChange={(value: 'client' | 'worker') => setConfig(prev => ({ ...prev, role: value }))}
+            >
+              <div>
+                <RadioGroupItem value="client" id="client" className="peer sr-only" />
+                <Label
+                  htmlFor="client"
+                  className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary"
+                >
+                  <User className="mb-2 w-6 h-6" />
+                  Soy Cliente
+                </Label>
+              </div>
+              <div>
+                <RadioGroupItem value="worker" id="worker" className="peer sr-only" />
+                <Label
+                  htmlFor="worker"
+                  className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary"
+                >
+                  <Briefcase className="mb-2 w-6 h-6" />
+                  Soy Trabajador
+                </Label>
+              </div>
+            </RadioGroup>
+          </div>
+          
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <Label htmlFor="name" className="flex items-center gap-2 mb-2">
+                Nombres
+              </Label>
+              <Input
+                id="name"
+                placeholder="Tus nombres"
+                value={config.name}
+                onChange={(e) => setConfig(prev => ({ ...prev, name: e.target.value }))}
+              />
+            </div>
+            <div>
+              <Label htmlFor="lastName" className="flex items-center gap-2 mb-2">
+                Apellidos
+              </Label>
+              <Input
+                id="lastName"
+                placeholder="Tus apellidos"
+                value={config.lastName}
+                onChange={(e) => setConfig(prev => ({ ...prev, lastName: e.target.value }))}
+              />
+            </div>
+          </div>
+
+          <div>
+            <Label htmlFor="gender" className="flex items-center gap-2 mb-2">
+              Sexo
+            </Label>
+            <Select onValueChange={(value) => setConfig(prev => ({ ...prev, gender: value }))}>
               <SelectTrigger>
-                <SelectValue />
+                <SelectValue placeholder="Selecciona tu sexo" />
               </SelectTrigger>
               <SelectContent>
-                {languages.map((lang) => (
-                  <SelectItem key={lang.code} value={lang.code}>
-                    {lang.flag} {lang.name}
-                  </SelectItem>
-                ))}
+                <SelectItem value="male">Masculino</SelectItem>
+                <SelectItem value="female">Femenino</SelectItem>
+                <SelectItem value="other">Prefiero no decirlo</SelectItem>
               </SelectContent>
             </Select>
           </div>
 
-          {/* País */}
-          <div>
-            <Label className="flex items-center gap-2 mb-2">
-              <MapPin className="w-4 h-4" />
-              País de residencia
-            </Label>
-            <Select value={config.country} onValueChange={handleCountryChange}>
-              <SelectTrigger>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {countries.map((country) => (
-                  <SelectItem key={country.code} value={country.code}>
-                    {country.name} ({country.symbol} {country.currency})
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-
-          {/* Email */}
           <div>
             <Label htmlFor="email" className="flex items-center gap-2 mb-2">
               <Mail className="w-4 h-4" />
@@ -131,7 +168,6 @@ const InitialSetup = ({ onComplete }: InitialSetupProps) => {
             />
           </div>
 
-          {/* Teléfono */}
           <div>
             <Label htmlFor="phone" className="flex items-center gap-2 mb-2">
               <Phone className="w-4 h-4" />
@@ -149,9 +185,9 @@ const InitialSetup = ({ onComplete }: InitialSetupProps) => {
           <Button 
             onClick={handleComplete}
             className="w-full bg-blue-600 hover:bg-blue-700"
-            disabled={!config.email || !config.phone || !config.country || !config.name}
+            disabled={!config.email || !config.phone || !config.name || !config.lastName || !config.gender || !config.role}
           >
-            Comenzar a usar Temporal
+            Crear mi cuenta
           </Button>
         </CardContent>
       </Card>

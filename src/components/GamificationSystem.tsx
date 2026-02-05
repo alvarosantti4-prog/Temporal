@@ -6,9 +6,12 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Trophy, Star, Target, Award, Gift, Zap, Crown, Medal, CheckCircle, Flame } from "lucide-react";
 
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+interface UserConfig {}
+
 interface GamificationSystemProps {
   userType: 'worker' | 'client';
-  userConfig?: any;
+  userConfig?: UserConfig;
 }
 
 const GamificationSystem = ({ userType, userConfig }: GamificationSystemProps) => {

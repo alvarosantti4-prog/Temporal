@@ -4,15 +4,33 @@ import { ArrowLeft, Filter, SortAsc } from "lucide-react";
 import WorkerCard from './WorkerCard';
 import PaymentModal from './PaymentModal';
 
+interface Worker {
+  id: string;
+  name: string;
+  specialty: string;
+  rating: number;
+  reviewCount: number;
+  hourlyRate: number;
+  distance: string;
+  description: string;
+  phone: string;
+  availability: string;
+  skills: string[];
+}
+
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+interface UserConfig {}
+
 interface SearchResultsProps {
   onBack: () => void;
   searchQuery: string;
+  userConfig: UserConfig;
 }
 
-const SearchResults = ({ onBack, searchQuery, userConfig }: SearchResultsProps & { userConfig: any }) => {
+const SearchResults = ({ onBack, searchQuery, userConfig }: SearchResultsProps) => {
   const [sortBy, setSortBy] = useState('rating');
   const [showPaymentModal, setShowPaymentModal] = useState(false);
-  const [selectedWorker, setSelectedWorker] = useState<any>(null);
+  const [selectedWorker, setSelectedWorker] = useState<Worker | null>(null);
 
   // Datos de ejemplo - en una app real vendrían de la base de datos
   const sampleWorkers = [
@@ -57,12 +75,12 @@ const SearchResults = ({ onBack, searchQuery, userConfig }: SearchResultsProps &
     }
   ];
 
-  const handleContactWorker = (worker: any) => {
+  const handleContactWorker = (worker: Worker) => {
     // Simular contacto directo
     alert(`Contactando a ${worker.name} al ${worker.phone}`);
   };
 
-  const handlePayWorker = (worker: any) => {
+  const handlePayWorker = (worker: Worker) => {
     setSelectedWorker(worker);
     setShowPaymentModal(true);
   };

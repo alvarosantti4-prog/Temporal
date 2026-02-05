@@ -12,7 +12,7 @@ interface PremiumServicesProps {
 
 const PremiumServices = ({ userConfig }: PremiumServicesProps) => {
   const getCurrencySymbol = () => {
-    const symbols: any = {
+    const symbols: {[key: string]: string} = {
       'PEN': 'S/',
       'USD': '$',
       'EUR': '€',

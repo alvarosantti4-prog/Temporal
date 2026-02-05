@@ -5,9 +5,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Bell, BellRing, Smartphone, Mail, Volume2, Settings, CheckCircle, AlertTriangle, Info } from "lucide-react";
 
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+interface UserConfig {}
+
 interface NotificationSystemProps {
   userType: 'worker' | 'client';
-  userConfig?: any;
+  userConfig?: UserConfig;
 }
 
 const NotificationSystem = ({ userType, userConfig }: NotificationSystemProps) => {

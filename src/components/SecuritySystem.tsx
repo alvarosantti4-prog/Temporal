@@ -5,9 +5,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Shield, ShieldCheck, AlertCircle, CheckCircle, Star, Award, Zap } from "lucide-react";
 
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+interface UserConfig {}
+
 interface SecuritySystemProps {
   userType: 'worker' | 'client';
-  userConfig?: any;
+  userConfig?: UserConfig;
 }
 
 const SecuritySystem = ({ userType, userConfig }: SecuritySystemProps) => {

@@ -51,17 +51,21 @@ export const useGeolocation = () => {
         loading: false
       });
 
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('Error obteniendo ubicación:', error);
       
       let errorMessage = 'Error obteniendo ubicación';
-      
-      if (error.message?.includes('User denied')) {
-        errorMessage = 'Permisos de ubicación denegados';
-      } else if (error.message?.includes('Timeout')) {
-        errorMessage = 'Tiempo de espera agotado. Intenta de nuevo.';
-      } else if (error.message?.includes('Position unavailable')) {
-        errorMessage = 'Ubicación no disponible. Verifica que el GPS esté activado.';
+
+      if (error instanceof Error) {
+        if (error.message?.includes('User denied')) {
+          errorMessage = 'Permisos de ubicación denegados';
+        } else if (error.message?.includes('Timeout')) {
+          errorMessage = 'Tiempo de espera agotado. Intenta de nuevo.';
+        } else if (error.message?.includes('Position unavailable')) {
+          errorMessage = 'Ubicación no disponible. Verifica que el GPS esté activado.';
+        }
+      } else {
+        errorMessage = String(error);
       }
 
       setLocation(prev => ({

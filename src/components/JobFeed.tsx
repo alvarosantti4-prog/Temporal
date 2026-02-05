@@ -31,9 +31,13 @@ interface Job {
   requirements?: string[];
 }
 
+interface UserConfig {
+  currency?: string;
+}
+
 interface JobFeedProps {
   onBack: () => void;
-  userConfig: any;
+  userConfig: UserConfig;
 }
 
 const JobFeed = ({ onBack, userConfig }: JobFeedProps) => {

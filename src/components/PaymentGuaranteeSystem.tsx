@@ -5,9 +5,12 @@ import { Badge } from "@/components/ui/badge";
 import { DollarSign, Shield, Clock, CreditCard, Banknote, Smartphone, RefreshCw, QrCode } from "lucide-react";
 import PaymentModal from './PaymentModal';
 
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+interface UserConfig {}
+
 interface PaymentGuaranteeSystemProps {
   userType: 'worker' | 'client';
-  userConfig?: any;
+  userConfig?: UserConfig;
 }
 
 const PaymentGuaranteeSystem = ({ userType, userConfig }: PaymentGuaranteeSystemProps) => {

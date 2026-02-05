@@ -1,5 +1,6 @@
 
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -14,17 +15,15 @@ interface ServiceSearchProps {
 }
 
 const ServiceSearch = ({ onBack, onSwitchToWorker, onSearchResults }: ServiceSearchProps) => {
+  const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedLocation, setSelectedLocation] = useState<{ address: string; latitude: number; longitude: number } | null>(null);
   const { latitude, longitude, error, loading, getCurrentLocation, hasLocation } = useGeolocation();
 
   const handleSearch = () => {
     if (searchQuery.trim()) {
-      // Simular búsqueda con ubicación
       const locationInfo = selectedLocation || (hasLocation ? { latitude, longitude } : null);
       console.log('Buscando:', searchQuery, 'en ubicación:', locationInfo);
-      
-      // Simular que encontramos resultados
       setTimeout(() => {
         onSearchResults(searchQuery);
       }, 500);
@@ -44,15 +43,14 @@ const ServiceSearch = ({ onBack, onSwitchToWorker, onSearchResults }: ServiceSea
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="max-w-2xl mx-auto">
-        {/* Header with role switch */}
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center gap-4">
             <Button variant="ghost" size="icon" onClick={onBack}>
               <ArrowLeft className="w-5 h-5" />
             </Button>
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">¿Qué necesitas?</h1>
-              <p className="text-gray-600">Busca especialistas cerca de ti</p>
+              <h1 className="text-3xl font-bold text-gray-900">{t('serviceSearch.title')}</h1>
+              <p className="text-gray-600">{t('serviceSearch.subtitle')}</p>
             </div>
           </div>
           <Button 
@@ -61,23 +59,22 @@ const ServiceSearch = ({ onBack, onSwitchToWorker, onSearchResults }: ServiceSea
             className="flex items-center gap-2 border-green-600 text-green-600 hover:bg-green-50"
           >
             <User className="w-4 h-4" />
-            Soy Especialista
+            {t('serviceSearch.i_am_specialist')}
           </Button>
         </div>
 
         <div className="space-y-6">
-          {/* Ubicación con GPS */}
           <Card className="border-blue-200">
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <MapPin className="w-5 h-5 text-blue-600" />
                   <div>
-                    <p className="font-medium text-gray-900">Mi ubicación actual (GPS)</p>
+                    <p className="font-medium text-gray-900">{t('serviceSearch.my_location_gps')}</p>
                     <p className="text-sm text-gray-600">
                       {hasLocation 
-                        ? "Ubicación GPS detectada - buscando especialistas cercanos" 
-                        : "Permite ubicación para encontrar especialistas cerca"
+                        ? t('serviceSearch.gps_detected')
+                        : t('serviceSearch.allow_gps')
                       }
                     </p>
                   </div>
@@ -89,7 +86,7 @@ const ServiceSearch = ({ onBack, onSwitchToWorker, onSearchResults }: ServiceSea
                   className="flex items-center gap-2 border-blue-600 text-blue-600 hover:bg-blue-50"
                 >
                   <Locate className="w-4 h-4" />
-                  {loading ? "Ubicando..." : hasLocation ? "Actualizar" : "Usar mi ubicación"}
+                  {loading ? t('serviceSearch.locating') : hasLocation ? t('serviceSearch.update') : t('serviceSearch.use_my_location')}
                 </Button>
               </div>
               {error && (
@@ -102,25 +99,24 @@ const ServiceSearch = ({ onBack, onSwitchToWorker, onSearchResults }: ServiceSea
               {hasLocation && (
                 <div className="mt-3 text-sm">
                   <p className="text-green-600 flex items-center gap-2">
-                    <span>✅</span> Ubicación GPS obtenida correctamente
+                    <span>✅</span> {t('serviceSearch.success_location')}
                   </p>
                   <p className="text-xs text-green-600 mt-1">
-                    Coordenadas: {latitude?.toFixed(6)}, {longitude?.toFixed(6)}
+                    {t('serviceSearch.coordinates')}: {latitude?.toFixed(6)}, {longitude?.toFixed(6)}
                   </p>
                 </div>
               )}
             </CardContent>
           </Card>
 
-          {/* Mapa para buscar ubicación */}
           <Card>
             <CardContent className="p-6">
-              <h3 className="font-semibold mb-4">O busca tu ubicación en el mapa</h3>
+              <h3 className="font-semibold mb-4">{t('serviceSearch.search_on_map')}</h3>
               <MapComponent onLocationSelect={handleLocationSelect} />
               {selectedLocation && (
                 <div className="mt-3 text-sm">
                   <p className="text-green-600 flex items-center gap-2">
-                    <span>✅</span> Ubicación seleccionada en el mapa
+                    <span>✅</span> {t('serviceSearch.map_location_selected')}
                   </p>
                   <p className="text-xs text-gray-600">
                     {selectedLocation.address}
@@ -130,13 +126,12 @@ const ServiceSearch = ({ onBack, onSwitchToWorker, onSearchResults }: ServiceSea
             </CardContent>
           </Card>
 
-          {/* Search Input */}
           <Card>
             <CardContent className="p-8">
               <div className="space-y-4">
                 <div className="relative">
                   <Input
-                    placeholder="Ej: soldador, hacer una mesa, plomero, marketing..."
+                    placeholder={t('serviceSearch.search_placeholder')}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     onKeyPress={handleKeyPress}
@@ -156,8 +151,8 @@ const ServiceSearch = ({ onBack, onSwitchToWorker, onSearchResults }: ServiceSea
                   <MapPin className="w-4 h-4" />
                   <span>
                     {hasLocation || selectedLocation
-                      ? "Te mostraremos especialistas cerca de tu ubicación"
-                      : "Activa la ubicación o selecciona en el mapa para ver especialistas cercanos"
+                      ? t('serviceSearch.location_info_on')
+                      : t('serviceSearch.location_info_off')
                     }
                   </span>
                 </div>
@@ -165,24 +160,23 @@ const ServiceSearch = ({ onBack, onSwitchToWorker, onSearchResults }: ServiceSea
             </CardContent>
           </Card>
 
-          {/* Popular categories */}
           <div>
-            <h3 className="text-lg font-semibold mb-4 text-gray-900">Búsquedas populares</h3>
+            <h3 className="text-lg font-semibold mb-4 text-gray-900">{t('serviceSearch.popular_searches')}</h3>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
               {[
-                "Plomero", "Electricista", "Carpintero", "Soldador",
-                "Pintor", "Limpieza", "Marketing", "Diseño"
+                "plumbing", "electricity", "carpentry", "welding",
+                "painting", "cleaning", "marketing", "design"
               ].map((category, index) => (
                 <Button
                   key={index}
                   variant="outline"
                   className="justify-start h-auto p-3"
                   onClick={() => {
-                    setSearchQuery(category.toLowerCase());
-                    setTimeout(() => onSearchResults(category.toLowerCase()), 500);
+                    setSearchQuery(t(`specialties.${category}`));
+                    setTimeout(() => onSearchResults(t(`specialties.${category}`)), 500);
                   }}
                 >
-                  {category}
+                  {t(`specialties.${category}`)}
                 </Button>
               ))}
             </div>

@@ -5,6 +5,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Phone, MessageCircle, AlertTriangle, CheckCircle, Clock } from "lucide-react";
 
+interface UserConfig {
+  language?: string;
+}
+
 interface ContactModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -13,7 +17,7 @@ interface ContactModalProps {
     phone: string;
     specialty: string;
   };
-  userConfig?: any;
+  userConfig?: UserConfig;
 }
 
 const ContactModal = ({ isOpen, onClose, worker, userConfig }: ContactModalProps) => {

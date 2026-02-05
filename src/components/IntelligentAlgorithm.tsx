@@ -5,9 +5,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Brain, Target, TrendingUp, Users, MapPin, Clock, Star, Zap } from "lucide-react";
 
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+interface UserConfig {}
+
 interface IntelligentAlgorithmProps {
   userType: 'worker' | 'client';
-  userConfig?: any;
+  userConfig?: UserConfig;
 }
 
 const IntelligentAlgorithm = ({ userType, userConfig }: IntelligentAlgorithmProps) => {

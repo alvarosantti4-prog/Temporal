@@ -5,6 +5,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Star, MapPin, Phone, DollarSign } from "lucide-react";
 import ContactModal from './ContactModal';
 
+interface UserConfig {
+  currency?: string;
+}
+
 interface WorkerCardProps {
   worker: {
     id: string;
@@ -19,16 +23,16 @@ interface WorkerCardProps {
     availability: string;
     skills: string[];
   };
-  onContactWorker: (worker: any) => void;
-  onPayWorker: (worker: any) => void;
-  userConfig?: any;
+  onContactWorker: (worker: WorkerCardProps['worker']) => void;
+  onPayWorker: (worker: WorkerCardProps['worker']) => void;
+  userConfig?: UserConfig;
 }
 
 const WorkerCard = ({ worker, onContactWorker, onPayWorker, userConfig }: WorkerCardProps) => {
   const [showContactModal, setShowContactModal] = useState(false);
 
   const getCurrencySymbol = () => {
-    const symbols: any = {
+    const symbols: {[key: string]: string} = {
       'PEN': 'S/',
       'USD': '$',
       'EUR': '€',
